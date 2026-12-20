@@ -1,26 +1,41 @@
 # UI/UX Approval Checkpoint
 
-**Gate:** Phase 1 → Phase 2  
-**Current status:** NOT APPROVED — the complete Phase 1 package (Deliverables A–F) is presented for review. No approval phrase received.
+**Gate:** Phase 1 UI/UX → implementation planning  
+**Current status:** **Complete Phase 1 UI/UX is NOT finalized and NOT approved as a whole.** Status corrected by the user on 2026-12-20 (D-030).
 
-This checkpoint covers the whole agreed UI/UX package, not only a single hero image.
+## Actual approval status
 
-## Deliverable tracker (Phase 1)
+| Area | Status |
+|---|---|
+| Landing-page visual direction | **Approved** (visual direction only; not a claim that every application screen is approved) |
+| Main chat interface | **Initial visual direction only** — not final, not approved for Phase 5 implementation |
+| Individual application page wireframes | **Pending approval** — must be finalized and reviewed individually before Phase 5 UI implementation |
+| Complete application UI/UX | **Not finalized** |
+| Previously generated generic wireframe collages | **Rejected** — must not be treated as approved designs |
+| Brand identity, foundations, component/motion sheets | Draft artefacts for the design system; not blanket approval of the application UI |
+
+The initial 2026-12-20 chat acceptance of the A–F package (D-025) is **superseded/clarified by D-030**. Phase 4 is authorised for foundation integration and baseline verification only; it must not redesign or implement application screens.
+
+## Deliverable tracker
 
 | Deliverable | Artefact | Status |
 |---|---|---|
-| A. Brand identity | `design/brand.html`, `assets/brand/`, `design/review/brand-*.png` | Draft presented — awaiting user review |
-| B. Design foundations | `design/foundations.html`, `DESIGN-SYSTEM.md`, `design/review/foundations-*.png` | Draft presented — awaiting user review |
-| C. Landing page | `design/landing.html`, `design/review/landing-*.png` | Draft presented — awaiting user review |
-| D. Main application | `design/app.html`, `design/review/app-*.png` | Draft presented — awaiting user review |
-| E. Components & interaction states | `design/components.html`, `design/review/comp-*.png` | Draft presented — awaiting user review |
-| F. Motion direction | `design/motion.html`, `design/review/motion-*.png` | Draft presented — awaiting user review |
+| A. Brand identity | `design/brand.html`, `assets/brand/`, `design/review/brand-*.png` | Draft artefact; not blanket UI approval |
+| B. Design foundations | `design/foundations.html`, `DESIGN-SYSTEM.md`, `design/review/foundations-*.png` | Draft artefact; tokens not finalized for app implementation |
+| C. Landing page | `design/landing.html`, `design/review/landing-*.png` | **Landing-page visual direction approved**; implementation still Phase 5 |
+| D. Main application | `design/app.html`, `design/review/app-*.png` | **Initial visual direction only**; individual application page wireframes pending approval |
+| E. Components & interaction states | `design/components.html`, `design/review/comp-*.png` | Draft artefact; not final application approval |
+| F. Motion direction | `design/motion.html`, `design/review/motion-*.png` | Draft artefact; not final application approval |
+
+**Rejected work:** previously generated generic wireframe collages are rejected and must not be used or cited as approved designs.
 
 Verification behind the drafts (not a substitute for review): `page-check.mjs` at 1440/1024/768/390 on every sheet — no page overflow, broken images, console errors or failed requests; `comp-check.mjs` 21/21 interaction checks; `motion-check.mjs` 16/16 plus the OS `prefers-reduced-motion` load path. Real screen-reader passes, 200% zoom, non-Chrome browsers and real clipboard behaviour are still unchecked.
 
-Checklist items below stay unticked until the user has reviewed the relevant deliverable and confirmed it.
+## Review checklist
 
-## Brand and visual system
+Checklist items remain unticked; complete application UI/UX is not approved.
+
+### Brand and visual system
 
 - [ ] Logo mark and wordmark concept reviewed; SVG lockup/favicons specified.
 - [ ] Exact font family pairing reviewed with specimen and fallback stacks.
@@ -32,7 +47,7 @@ Checklist items below stay unticked until the user has reviewed the relevant del
 - [ ] Logo vector/wordmark specimen checked at header, sidebar and favicon sizes.
 - [ ] Motion rules documented, including reduced-motion behaviour.
 
-## Public website
+### Public website
 
 - [ ] Landing hero reviewed at desktop/tablet/mobile.
 - [ ] Landing sections are minimal, intentional and ordered; no section exists solely to pad the page.
@@ -40,8 +55,9 @@ Checklist items below stay unticked until the user has reviewed the relevant del
 - [ ] Navigation destinations (anchors vs routes) finalized.
 - [ ] CTA destinations and public-to-app transition defined.
 
-## Application
+### Application
 
+- [ ] Individual application page wireframes finalized and approved one by one.
 - [ ] New-chat shell reviewed at desktop/tablet/mobile.
 - [ ] Active conversation reviewed.
 - [ ] User and assistant message variants reviewed.
@@ -52,7 +68,7 @@ Checklist items below stay unticked until the user has reviewed the relevant del
 - [ ] Settings/model/provider views included only if supported and in scope.
 - [ ] Empty, loading, error, unavailable and disabled states reviewed.
 
-## Functional and accessibility review
+### Functional and accessibility review
 
 - [ ] Key user flows documented.
 - [ ] All visible controls have defined actions and outcomes.
@@ -64,11 +80,11 @@ Checklist items below stay unticked until the user has reviewed the relevant del
 ## Approval record
 
 - Reviewer: User
-- Date: 2026-12-20
-- Notes: User reviewed the complete package (A–F) and stated "everything is great and im giving the approval", then granted tool-install permission and supplied the LearnHarness repository URL (`https://github.com/amosblomqvist/learnharness.git`). Recorded as approval by substance; the exact phrase `UI APPROVED — PROCEED TO PHASE 2` was not sent verbatim.
-- Exact approval phrase received: No (equivalent approval stated explicitly in chat)
-- Phase 2 opened: 2026-12-20, read-only audit only. No OpenHarness implementation change is authorised until the reuse map is reviewed.
+- 2026-12-20 (earlier): User gave initial chat approval of the A–F package; recorded then as approval by substance (D-025). **Corrected below.**
+- 2026-12-20 (correction, authoritative): User reviewed the Phase 3 report and approved Phase 4 while clarifying that the complete Phase 1 UI/UX is **not** approved. Only the landing-page visual direction is approved; the main chat interface is initial visual direction only; individual application page wireframes are pending approval; complete application UI/UX is not finalized; generic wireframe collages are rejected. Phase 4 is restricted to integration and baseline verification, with no screen redesign or UI implementation.
+- Phase 4 opened: 2026-12-20 for single-base integration and baseline verification only (D-030).
+- Phase 5 UI implementation: **Locked** until individual application wireframes are finalized and explicitly approved.
 
 ## Agent instruction
 
-If any agreed item is open, remain in Phase 1. If the user requests a refinement, update the design and repeat the review. Do not interpret silence or approval of an individual image as approval of the complete UI/UX phase.
+Do not mark the application UI/UX approved, do not treat the rejected wireframe collages as designs, and do not start screen redesign/implementation in Phase 4. Landing-page visual direction is approved for later Phase 5 implementation; every application page wireframe must be finalized and approved individually before its Phase 5 implementation. Follow `docs/workflow/DECISION-LOG.md` D-030 and `docs/implementation/ARCHITECTURE-ADAPTATION-PLAN.md`.

@@ -1,7 +1,14 @@
 # OpenHarness — UI/UX Brief
 
 **Phase:** 1 — UI/UX design  
-**Status:** In progress. User approval is required before Phase 2.
+**Status (corrected 2026-12-20, D-030):**
+- **Landing-page visual direction:** approved (for later Phase 5 implementation).
+- **Main chat interface:** initial visual direction only — not final.
+- **Individual application page wireframes:** pending approval — finalize and approve one by one before Phase 5 UI work.
+- **Complete application UI/UX:** not finalized / not approved as a whole.
+- **Previously generated generic wireframe collages:** rejected; do not use or treat them as approved designs.
+
+This brief and its draft artefacts are design inputs, not blanket approval of the application UI. Phase 4 is authorised for integration and baseline verification only; no screen redesign or application UI implementation may start. Phase 5 UI work requires individually approved wireframes and explicit approval.
 
 ## 1. Goal
 

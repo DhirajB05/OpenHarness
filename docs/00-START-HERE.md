@@ -2,38 +2,33 @@
 
 ## Current project status
 
-- **Current phase:** Phase 1 — UI/UX design.
-- **Landing page:** hero visual direction approved as a reference; below-the-fold page structure and responsive behaviour still need design.
-- **New-chat screen:** initial visual direction reference only; production layout and responsive behaviour still need review.
-- **Active conversation:** not yet designed/approved.
-- **Design system:** draft; font families, logo construction, exact type/spacing/grid/component tokens remain open.
-- **Core functionality:** must be mapped from LearnHarness after Phase 1 approval; see `docs/product/CORE-FUNCTIONALITY-MAP.md`.
-- **REA/Graphify audit:** locked until Phase 1 is approved.
-- **Implementation:** locked until UI, reuse map and implementation plan are approved.
+- **Current phase:** Phase 4 — Foundation integration and baseline verification (authorized 2026-12-20, D-030). Stop at the foundation checkpoint; Phase 5 is locked.
+- **Phase 1 UI/UX (corrected, D-030):** Landing-page visual direction approved; main chat interface initial visual direction only; individual application page wireframes pending approval; complete application UI/UX **not finalized**. Previously generated generic wireframe collages are rejected and not approved designs.
+- **Phase 2 audit:** Accepted for planning only on 2026-12-20 (D-028). Unresolved test, platform, provider, security and licensing findings remain documented and unresolved.
+- **Phase 3 planning package:** Approved with corrections 2026-12-20 (D-030): local loopback initial milestone demo; seeded realistic sessions for offline demos; no fake AI responses presented as genuine inference; routes `/`, `/chat/new`, `/chat/[id]`, `/graph` with existing settings modal; preserve all P1/P2 functionality; security/licensing restrictions maintained.
+- **OpenHarness application source:** Phase 4 imports LearnHarness as the single application base with source history/provenance and licence notices, adds seed/verification baseline only. No screen redesign or UI implementation permitted in Phase 4.
+- **Implementation restrictions:** No Phase 5 UI implementation; individual application wireframes must be finalized and approved before any screen work. No unnecessary dependencies or architectural rewrites. `PRODUCT-ASSUMPTIONS.md` stays untouched and student-authored. Public deployment remains blocked by the security/licence plan.
 
 ## What OpenCode should do first
 
-1. Read `AGENTS.md` and `docs/workflow/PHASE-GATES.md`.
-2. Read `docs/design/UI-UX-BRIEF.md`, `DESIGN-SYSTEM.md`, `docs/design/BRAND-DIRECTION.md`, `docs/design/LOGO-AND-ILLUSTRATION-SPEC.md`, `docs/design/SCREEN-INVENTORY.md`, `docs/design/INTERACTION-STATES.md` and `docs/design/USER-FLOWS.md`.
-3. Check the workspace and locate the LearnHarness repository read-only. Do not modify it.
-4. Check which named skills/tools are available; use `docs/tooling/SKILL-INTEGRATION.md` as the source of truth.
-5. Work only on Phase 1 UI/UX deliverables: landing page, app shell/new chat, active conversation, states, user flows, responsive rules and complete design system.
-6. Present the complete UI checkpoint and wait for the user.
+1. Read `AGENTS.md`, `docs/workflow/PHASE-GATES.md`, `docs/workflow/CURRENT-STATE.md`, `docs/workflow/DECISION-LOG.md` and the Phase 3 plans.
+2. During Phase 4, follow `docs/implementation/ARCHITECTURE-ADAPTATION-PLAN.md` and `docs/implementation/OPENHARNESS-IMPLEMENTATION-ROADMAP.md` for integration and baseline verification only.
+3. Report every source change and verification result, then stop at the foundation checkpoint.
+4. Do not begin Phase 5 until the user explicitly approves it and the relevant application wireframes are approved.
 
 ## Approval rule
 
-Only move to Phase 2 when the user explicitly writes:
-
-`UI APPROVED — PROCEED TO PHASE 2`
-
-If the user requests a visual refinement, remain in Phase 1 and repeat the review. Approval of one image or one screen does not approve the whole UI phase.
+- Phase 4 was authorized by the user's 2026-12-20 message with corrections (D-030).
+- Phase 5 and all screen implementation remain locked until explicit user approval and individually finalized/approved application wireframes.
+- Each phase has its own checkpoint; never advance automatically.
 
 ## Working assumptions already agreed
 
-- OpenHarness is based on LearnHarness; do not rebuild from scratch.
-- Initial delivery is web-first.
+- OpenHarness adapts LearnHarness; preserve verified functionality and do not rewrite unless concrete evidence requires it.
+- Initial delivery is web-first; Electron source is preserved but deferred.
 - Audience is broad/everyone.
 - Visual identity is strictly black, white and neutral grayscale.
-- The app should feel like a desktop workspace and respond sensibly on smaller screens.
-- Model access should support official subscription-linked routes only where supported, BYOK and open-source/local models, subject to verification.
-- Local-first is a provisional direction, to be checked against LearnHarness architecture.
+- The app should feel like a desktop workspace and respond sensibly on tablet and mobile.
+- Subscription access, BYOK and open-source/local models stay distinct and are claimed only where verified.
+- Local-first is a working direction, not an offline/multi-user/security guarantee.
+- `PRODUCT-ASSUMPTIONS.md` remains student-authored; agents must not fill it.
