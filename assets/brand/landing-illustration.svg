@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" fill="none" role="img" aria-labelledby="oh-illus-title oh-illus-desc">
+  <title id="oh-illus-title">Knowledge rising from an open book</title>
+  <desc id="oh-illus-desc">A monochrome editorial illustration: an open book with halftone pages gives rise to three layered glass planes carrying mathematics, connected nodes and text, and a line-drawn brain. A dotted orbit and two corner ticks frame the composition.</desc>
+
+  <defs>
+    <pattern id="oh-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.05" fill="#FFFFFF"/>
+    </pattern>
+    <pattern id="oh-dots-dense" width="4.2" height="4.2" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.98" fill="#FFFFFF"/>
+    </pattern>
+
+    <linearGradient id="oh-fade-grad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="0.4" stop-color="#4A4A4A"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <mask id="oh-fade-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="720">
+      <rect width="720" height="720" fill="url(#oh-fade-grad)"/>
+    </mask>
+
+    <!-- Right-hand page fan, mirrored for the left-hand pages. -->
+    <g id="oh-book-right">
+      <path d="M360 566 C430 532 512 510 596 520 L614 540 C524 532 438 558 360 600 Z" fill="#F5F5F5" stroke="#050505" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M360 566 C430 532 512 510 596 520 L614 540 C524 532 438 558 360 600 Z" fill="url(#oh-dots)" opacity="0.28"/>
+      <path d="M360 590 C440 556 530 544 622 554 L634 578 C534 566 440 592 360 628 Z" fill="#FFFFFF" fill-opacity="0.1" stroke="#050505" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M360 590 C440 556 530 544 622 554 L634 578 C534 566 440 592 360 628 Z" fill="url(#oh-dots-dense)" opacity="0.85"/>
+      <path d="M360 616 C446 588 540 576 634 588 L641 610 C542 598 448 616 360 642 Z" fill="#F5F5F5" stroke="#050505" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M360 632 C450 610 544 602 636 614 L643 632 C548 622 452 632 360 654 Z" fill="#FFFFFF" fill-opacity="0.1" stroke="#050505" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M360 632 C450 610 544 602 636 614 L643 632 C548 622 452 632 360 654 Z" fill="url(#oh-dots-dense)" opacity="0.8"/>
+      <path d="M360 646 C448 628 546 628 646 634 L635 655 C546 648 450 652 360 670 Z" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <!-- Orbit (behind everything) -->
+  <ellipse cx="360" cy="350" rx="294" ry="132" transform="rotate(-22 360 350)" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="0.5 8"/>
+
+  <!-- Panel thickness copies (behind) -->
+  <g stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.2">
+    <path d="M196 410 L430 324 L430 486 L196 572 Z" fill="url(#oh-dots-dense)" fill-opacity="0.28" mask="url(#oh-fade-mask)"/>
+    <path d="M328 296 L598 198 L598 364 L328 462 Z" fill="url(#oh-dots-dense)" fill-opacity="0.28" mask="url(#oh-fade-mask)"/>
+    <path d="M448 168 L644 94 L644 248 L448 324 Z" fill="url(#oh-dots-dense)" fill-opacity="0.28" mask="url(#oh-fade-mask)"/>
+  </g>
+
+  <!-- Plane 1: mathematics / structured material -->
+  <g>
+    <path d="M168 392 L402 306 L402 468 L168 554 Z" fill="#FFFFFF" fill-opacity="0.045"/>
+    <path d="M168 392 L402 306 L402 468 L168 554 Z" fill="url(#oh-dots)" opacity="0.85" mask="url(#oh-fade-mask)"/>
+    <path d="M168 392 L402 306 L402 468 L168 554 Z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+    <g stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- integral -->
+      <path d="M210 424 C226 404 238 418 230 442 L217 490 C211 510 224 520 240 502"/>
+      <!-- sigma -->
+      <path d="M282 438 L256 438 L273 461 L256 484 L282 484"/>
+      <!-- slash -->
+      <path d="M296 488 L314 448" stroke-width="3"/>
+      <!-- small x -->
+      <path d="M330 462 L342 480 M342 462 L330 480" stroke-width="2.6"/>
+      <!-- small 2 -->
+      <path d="M330 446 C332 440 341 440 341 446 C341 450 334 452 330 457 L342 457" stroke-width="2.4"/>
+    </g>
+  </g>
+
+  <!-- Plane 2: connected knowledge and text -->
+  <g>
+    <path d="M296 280 L566 182 L566 348 L296 446 Z" fill="#FFFFFF" fill-opacity="0.045"/>
+    <path d="M296 280 L566 182 L566 348 L296 446 Z" fill="url(#oh-dots)" opacity="0.85" mask="url(#oh-fade-mask)"/>
+    <path d="M296 280 L566 182 L566 348 L296 446 Z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+    <g stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round">
+      <path d="M336 300 L372 322 L406 290 L432 316"/>
+      <path d="M372 322 L346 374"/>
+    </g>
+    <g fill="#FFFFFF">
+      <circle cx="336" cy="300" r="6"/>
+      <circle cx="372" cy="322" r="4.5"/>
+      <circle cx="406" cy="290" r="7"/>
+      <circle cx="432" cy="316" r="4.5"/>
+      <circle cx="346" cy="374" r="6.5"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
+      <path d="M452 318 L548 283"/>
+      <path d="M452 330 L548 295"/>
+      <path d="M452 342 L548 307"/>
+      <path d="M452 354 L536 323"/>
+    </g>
+  </g>
+
+  <!-- Plane 3: reasoning / understanding (brain) -->
+  <g>
+    <path d="M420 150 L616 76 L616 230 L420 304 Z" fill="#FFFFFF" fill-opacity="0.045"/>
+    <path d="M420 150 L616 76 L616 230 L420 304 Z" fill="url(#oh-dots)" opacity="0.85" mask="url(#oh-fade-mask)"/>
+    <path d="M420 150 L616 76 L616 230 L420 304 Z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+    <g transform="translate(520 188) scale(0.82)" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-70 2 C-74 -22 -60 -42 -36 -48 C-22 -58 6 -60 22 -52 C40 -52 58 -42 66 -26 C76 -12 76 8 68 22 C62 34 50 42 36 42 C28 48 18 50 10 48 C4 54 -10 56 -20 50 C-36 52 -52 44 -58 32 C-70 26 -74 14 -70 2 Z"/>
+      <path d="M-28 -50 C-32 -34 -16 -26 -24 -12 C-30 -2 -16 8 -22 44"/>
+      <path d="M22 -52 C16 -38 34 -32 26 -16 C20 -6 34 4 26 40"/>
+      <path d="M-66 -4 C-50 -10 -44 4 -50 16 C-54 24 -44 32 -38 30"/>
+      <path d="M64 6 C50 2 48 18 54 26 C56 30 52 34 48 36"/>
+      <path d="M-8 -12 C0 -6 -2 6 -10 10"/>
+      <path d="M2 -36 C10 -30 8 -18 4 -12"/>
+      <path d="M42 -10 C48 -4 42 8 32 6"/>
+      <path d="M-38 8 C-32 4 -24 6 -22 12"/>
+      <path d="M14 12 C20 16 18 26 10 26"/>
+      <path d="M32 42 C38 34 52 34 58 28"/>
+      <path d="M40 42 C44 38 50 38 54 34"/>
+      <path d="M-8 54 C-10 62 -10 68 -6 74"/>
+      <path d="M6 54 C8 62 8 68 4 74"/>
+    </g>
+  </g>
+
+  <!-- Open book -->
+  <g>
+    <use href="#oh-book-right"/>
+    <use href="#oh-book-right" transform="translate(720 0) scale(-1 1)"/>
+    <path d="M360 562 L360 668" stroke="#050505" stroke-width="2.6"/>
+    <path d="M360 562 L360 668" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1"/>
+  </g>
+
+  <!-- Orbital node -->
+  <rect x="631" y="254" width="9" height="9" fill="#FFFFFF"/>
+
+  <!-- Corner registration ticks -->
+  <g stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="square">
+    <path d="M124 130 L124 96 L158 96"/>
+    <path d="M596 648 L630 648 L630 614"/>
+  </g>
+</svg>

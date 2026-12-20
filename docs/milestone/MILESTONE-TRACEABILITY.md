@@ -1,0 +1,35 @@
+# Tech Week Sprint — Milestone Traceability
+
+This checklist is based on the supplied `Tech Week Sprint - Skill 60.pdf`.
+
+| Milestone requirement | Planned evidence | Status |
+|---|---|---|
+| Product idea selected | Product brief + inspiration source | Pending |
+| Student-authored `PRODUCT-ASSUMPTIONS.md` | Completed and committed by the student team | Not started; must remain student-authored |
+| Wireframe | Figma link or exported wireframe images/PDF | Pending |
+| `DESIGN-SYSTEM.md` | Root design-system document | Draft |
+| GitHub repository | Repository URL | Pending |
+| GitHub issues | Issue list with descriptions, outcomes, assignee and priority | Pending |
+| Project/task plan | GitHub Project or equivalent plan | Pending |
+| Next.js application | Working Next.js app | Must verify against LearnHarness base |
+| Required pages | Product-specific pages with clear purposes | Pending |
+| Reusable React components | Component inventory and implementation | Pending |
+| React Context | Provider/context/useContext examples | Pending |
+| Dummy data | Realistic mock data | Pending |
+| Git commits from both members | Commit history | Pending |
+| Working MVP | Live working application demo | Pending |
+| Final presentation | Presentation and live demo | Pending |
+
+## Mandatory milestone constraints
+
+- Teams are specified as exactly 2–3 students in the supplied document.
+- Product idea inspiration must be a real startup/product from Product Hunt, Antler India or Y Combinator. Verify and document the qualifying inspiration source; do not assume LearnHarness automatically satisfies this rule.
+- Product assumptions must be written by students; AI-generated content is not allowed for the initial assumption document.
+- Copying an existing application's UI/code does not receive full marks. OpenHarness must have its own implementation and visual identity.
+- Next.js is required.
+- Backend/API integration is not required for this milestone; use dummy/mock data where needed.
+- The deliverable must be a working MVP, not static screenshots.
+
+## Date note
+
+The supplied PDF lists the final presentation as **Monday, 12 October 2026**. That date is in the past relative to the current project-pack date (19 December 2026). Confirm with the instructor whether this is still the applicable milestone brief or whether a revised date/document exists.

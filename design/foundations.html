@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenHarness — Design Foundations · Phase 1 Deliverable B</title>
+<meta name="description" content="OpenHarness design foundations review sheet: colour tokens and verified contrast, type scale, spacing, grid, containers, breakpoints, shape, icons, controls and accessibility rules.">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000;
+    --n950: #080808;
+    --n900: #111111;
+    --n850: #171717;
+    --n800: #222222;
+    --n700: #404040;
+    --n600: #5a5a5a;
+    --n500: #808080;
+    --n400: #a3a3a3;
+    --n300: #c8c8c8;
+    --n200: #e0e0e0;
+    --n100: #f2f2f2;
+    --n50: #fafafa;
+    --white: #ffffff;
+    --hair: #1b1b1b;
+    --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--black); color: var(--white);
+    font-family: var(--sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  ::selection { background: var(--white); color: var(--black); }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  .label {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--n300); line-height: 1.4; margin: 0;
+  }
+  .label--dim { color: var(--n500); }
+  .mono { font-family: var(--mono); }
+  .serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
+  .topbar { border-bottom: 1px solid var(--hair); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+  .brand img { width: 26px; height: 26px; }
+  .brand span { font-weight: 600; font-size: 20px; letter-spacing: -0.03em; line-height: 1; }
+  .topbar .label { text-align: right; }
+  .topbar a.sheet-link { text-decoration: none; border-bottom: 1px solid #444; padding-bottom: 2px; }
+  .topbar a.sheet-link:hover { border-color: var(--white); }
+
+  section { border-bottom: 1px solid var(--hair); }
+  .sec { padding: 100px 0 108px; }
+  .sec-head {
+    display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px 40px;
+    margin-bottom: 52px; align-items: start;
+  }
+  .sec-num { display: flex; gap: 14px; align-items: baseline; }
+  .sec-num b { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .1em; color: var(--white); }
+  .sec-title {
+    margin: 0; font-size: clamp(30px, 3.2vw, 40px); font-weight: 500;
+    letter-spacing: -0.03em; line-height: 1.08; max-width: 20ch;
+  }
+  .sec-title em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  .sec-intro { margin: 14px 0 0; color: var(--n300); font-size: 16px; line-height: 1.6; max-width: 66ch; }
+  .sub {
+    margin: 0 0 18px; font-size: 21px; font-weight: 600;
+    letter-spacing: -0.015em; line-height: 1.25;
+  }
+  .sub small { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--n500); }
+  .sub--spaced { margin-top: 56px; }
+
+  .panel { background: var(--n950); border: 1px solid var(--n800); min-width: 0; }
+  .type-rules > *, .semantic-grid > *, .elev-row > *, .token-grid > *, .family-strip > *, .review-grid > *, .focus-demo > * { min-width: 0; }
+  .panel--paper { background: var(--n100); color: var(--black); border-color: #d9d9d9; }
+  .pad { padding: 30px 32px; }
+  .card-title {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    margin: 0 0 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--n500); font-weight: 400;
+  }
+  .card-title b { color: var(--white); font-weight: 500; }
+  .panel--paper .card-title { color: #5a5a5a; }
+  .panel--paper .card-title b { color: var(--black); }
+
+  /* cover */
+  .cover { padding: 70px 0 84px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; }
+  .cover-copy { grid-column: 1 / span 5; padding-bottom: 8px; }
+  .cover-copy h1 {
+    margin: 26px 0 0; font-size: clamp(52px, 6.2vw, 86px);
+    font-weight: 500; line-height: 0.94; letter-spacing: -0.045em;
+  }
+  .cover-copy h1 em { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.06em; line-height: 0.94; letter-spacing: -0.015em; }
+  .cover-copy p.lead { margin: 28px 0 0; max-width: 46ch; color: var(--n300); font-size: 17px; line-height: 1.62; }
+  .cover-meta { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--n800); }
+  .cover-meta div { padding: 14px 16px 0 0; }
+  .cover-meta dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--n500); }
+  .cover-meta dd { margin: 4px 0 0; font-size: 14px; font-weight: 500; color: var(--n100); }
+  .cover-art { grid-column: 6 / span 7; }
+  .glance { border: 1px solid var(--n800); background: var(--n950); }
+  .glance-head { display: flex; justify-content: space-between; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--n800); font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--n500); }
+  .glance-body { padding: 24px; display: grid; gap: 20px; }
+  .glance-swatches { display: grid; grid-template-columns: repeat(10, 1fr); height: 44px; border: 1px solid var(--n800); }
+  .glance-swatches i { display: block; }
+  .glance-type { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+  .glance-type .gt-a { font-size: 44px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+  .glance-type .gt-b { font-family: var(--serif); font-style: italic; font-size: 42px; line-height: 1; }
+  .glance-type .gt-c { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--n500); }
+  .glance-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+  .glance-grid i { display: block; height: 26px; background: #1a1a1a; border: 1px solid #2b2b2b; }
+  .glance-foot { display: flex; justify-content: space-between; gap: 12px; padding: 11px 18px; border-top: 1px solid var(--n800); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--n500); }
+
+  /* colour */
+  .ramp { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+  .swatch { border: 1px solid #242424; background: #050505; }
+  .swatch .chipc { height: 76px; border-bottom: 1px solid #242424; }
+  .swatch .meta { padding: 9px 10px 10px; }
+  .swatch .meta b { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .04em; color: var(--n100); }
+  .swatch .meta span { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; color: var(--n500); margin-top: 2px; }
+
+  .semantic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+  .sem-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) 78px 58px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--hair); }
+  .sem-row:first-of-type { border-top: 0; }
+  .sem-row .dotc { width: 20px; height: 20px; border: 1px solid rgba(255,255,255,.18); }
+  .sem-row .role { font-size: 13px; color: var(--n100); }
+  .sem-row .role small { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .05em; color: var(--n500); }
+  .sem-row .hex { font-family: var(--mono); font-size: 10.5px; color: var(--n400); text-align: right; }
+  .sem-row .ratio { font-family: var(--mono); font-size: 10.5px; color: var(--n300); text-align: right; }
+  .panel--paper .sem-row { border-color: #dcdcdc; }
+  .panel--paper .sem-row .dotc { border-color: rgba(0,0,0,.22); }
+  .panel--paper .sem-row .role { color: #111111; }
+  .panel--paper .sem-row .role small { color: #5a5a5a; }
+  .panel--paper .sem-row .hex { color: #404040; }
+  .panel--paper .sem-row .ratio { color: #5a5a5a; }
+
+  .contrast-wrap { margin-top: 32px; overflow-x: auto; border: 1px solid var(--n800); }
+  table.contrast { width: 100%; border-collapse: collapse; min-width: 780px; }
+  table.contrast caption { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--n800); font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--n500); }
+  table.contrast th { text-align: left; padding: 10px 14px; font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--n500); font-weight: 400; border-bottom: 1px solid var(--n800); background: #0b0b0b; }
+  table.contrast td { padding: 11px 14px; border-bottom: 1px solid var(--hair); font-size: 12.5px; color: var(--n300); vertical-align: middle; }
+  table.contrast tr:last-child td { border-bottom: 0; }
+  table.contrast td.pair { font-family: var(--mono); font-size: 11px; color: var(--n100); white-space: nowrap; }
+  table.contrast td.num { font-family: var(--mono); font-size: 11.5px; color: var(--n100); }
+  .badge { display: inline-block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 7px; border: 1px solid #4d4d4d; color: var(--n100); white-space: nowrap; }
+  .badge--pass { border-color: #7a7a7a; }
+  .badge--fail { color: #9a9a9a; border-color: #333; text-decoration: line-through; text-decoration-color: #555; }
+
+  .rule-list { list-style: none; margin: 0; padding: 0; }
+  .rule-list li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; padding: 13px 0; border-top: 1px solid var(--hair); font-size: 14px; line-height: 1.55; color: var(--n300); }
+  .rule-list li:first-child { border-top: 0; padding-top: 2px; }
+  .rule-list b { font-family: var(--mono); font-weight: 400; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--white); padding-top: 3px; }
+  .rule-list strong { color: var(--white); font-weight: 600; }
+
+  /* typography */
+  .family-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .family { border: 1px solid #262626; background: #070707; padding: 24px 26px; }
+  .family .glyph { font-size: 66px; line-height: 0.9; letter-spacing: -0.04em; margin-bottom: 18px; }
+  .family .glyph--serif { font-family: var(--serif); font-style: italic; font-size: 74px; letter-spacing: -0.02em; }
+  .family .glyph--mono { font-family: var(--mono); font-size: 58px; letter-spacing: -0.04em; }
+  .family h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+  .family p { margin: 4px 0 0; font-size: 13.5px; color: var(--n300); }
+  .family .fam-meta { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--hair); font-family: var(--mono); font-size: 10.5px; line-height: 1.65; color: var(--n500); }
+
+  .scale-table { margin-top: 40px; border-top: 1px solid var(--n800); }
+  .scale-row { display: grid; grid-template-columns: 120px 236px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--hair); }
+  .scale-token { font-family: var(--mono); font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--white); }
+  .scale-spec { font-family: var(--mono); font-size: 10.5px; line-height: 1.7; color: var(--n500); }
+  .scale-spec span { color: var(--n300); }
+  .scale-sample { min-width: 0; overflow: hidden; }
+  .scale-sample .t { display: block; }
+  .scale-row:first-child { align-items: start; }
+  .t-display { font-size: 92px; line-height: .92; letter-spacing: -.045em; font-weight: 500; }
+  .t-display em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.015em; }
+  .t-display-l { font-size: 56px; line-height: 1.02; letter-spacing: -.035em; font-weight: 500; }
+  .t-h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.025em; font-weight: 600; }
+  .t-h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.015em; font-weight: 600; }
+  .t-h3 { font-size: 20px; line-height: 1.3; letter-spacing: -.008em; font-weight: 600; }
+  .t-body-l { font-size: 18px; line-height: 1.6; font-weight: 400; }
+  .t-body { font-size: 16px; line-height: 1.55; font-weight: 400; }
+  .t-small { font-size: 14px; line-height: 1.45; font-weight: 400; color: var(--n300); }
+  .t-label { font-family: var(--mono); font-size: 12px; line-height: 1.35; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+  .t-mono { font-family: var(--mono); font-size: 13px; line-height: 1.5; font-weight: 400; }
+
+  .type-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+
+  /* space */
+  .space-list { border-top: 1px solid var(--n800); }
+  .space-row { display: grid; grid-template-columns: 92px 74px minmax(0, 1fr); gap: 18px; align-items: center; padding: 8px 0; }
+  .space-row .tok { font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em; color: var(--n100); }
+  .space-row .val { font-family: var(--mono); font-size: 10.5px; color: var(--n500); }
+  .space-row .bar { height: 12px; background: var(--white); max-width: 100%; }
+  .space-row .bar--hair { height: 1px; background: var(--n500); }
+
+  .grid-demo { border: 1px solid var(--n800); background: var(--n950); padding: 22px; }
+  .grid-frame { display: flex; align-items: stretch; gap: 0; height: 190px; }
+  .grid-margin { width: 40px; flex: none; border-left: 1px dashed #555; border-right: 1px dashed #555; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; }
+  .grid-margin span { font-family: var(--mono); font-size: 9px; color: var(--n500); }
+  .grid-cols { flex: 1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: 0 0; }
+  .grid-cols i { display: block; background: #1a1a1a; border: 1px solid #303030; }
+  .grid-note { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--n500); }
+
+  .layout-diagram { border: 1px solid var(--n800); background: var(--n950); padding: 18px; }
+  .shell { display: grid; grid-template-columns: 170px minmax(0, 1fr) 130px; gap: 8px; height: 210px; }
+  .shell .pane { border: 1px solid #333; background: #0d0d0d; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+  .shell .pane.thread { align-items: center; justify-content: center; }
+  .shell .pane .ln { height: 6px; background: #262626; border-radius: 99px; }
+  .shell .pane .ln.w40 { width: 40%; }
+  .shell .pane .ln.w70 { width: 70%; }
+  .shell .pane .ln.w90 { width: 90%; }
+  .shell .pane .lbl { font-family: var(--mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; color: var(--n500); }
+  .shell .pane.thread .composer { width: 78%; height: 26px; border: 1px solid #4a4a4a; margin-top: 12px; }
+  .shell .pane.thread .art { width: 34px; height: 34px; border: 1px solid #3a3a3a; transform: rotate(45deg); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--n800); margin-top: 28px; }
+  table.spec { width: 100%; border-collapse: collapse; min-width: 720px; }
+  table.spec caption { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--n800); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--n500); }
+  table.spec th { text-align: left; padding: 9px 14px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--n500); font-weight: 400; border-bottom: 1px solid var(--n800); background: #0b0b0b; }
+  table.spec td { padding: 10px 14px; border-bottom: 1px solid var(--hair); font-size: 12.5px; color: var(--n300); vertical-align: top; }
+  table.spec tr:last-child td { border-bottom: 0; }
+  table.spec td:first-child { color: var(--n100); font-weight: 600; white-space: nowrap; }
+  table.spec td.m { font-family: var(--mono); font-size: 10.5px; color: var(--n300); white-space: nowrap; }
+
+  /* shape */
+  .radius-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
+  .radius-item { text-align: center; }
+  .radius-item .sq { width: 76px; height: 76px; background: var(--white); border: 1px solid #555; }
+  .radius-item span { display: block; margin-top: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .05em; color: var(--n500); }
+  .radius-item b { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--n100); font-weight: 500; margin-top: 2px; }
+
+  .focus-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field label { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--n400); }
+  .input {
+    height: 40px; border: 1px solid var(--n500); background: var(--n950); color: var(--white);
+    border-radius: 6px; padding: 0 12px; font-family: var(--sans); font-size: 14px;
+    display: flex; align-items: center;
+  }
+  .input--focus { border-color: var(--white); box-shadow: 0 0 0 2px var(--n950), 0 0 0 4px var(--white); }
+  .input--error { border-color: var(--white); border-width: 2px; }
+  .field .msg { font-size: 12px; color: var(--n300); display: flex; align-items: center; gap: 6px; }
+  .field .msg svg { width: 14px; height: 14px; flex: none; }
+  .field .msg b { font-family: var(--mono); font-size: 9px; letter-spacing: .09em; text-transform: uppercase; border: 1px solid #555; padding: 1px 5px; color: var(--n100); font-weight: 400; }
+
+  .elev-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .elev-stage { background: #050505; border: 1px solid var(--hair); padding: 20px; display: flex; align-items: center; justify-content: center; min-height: 150px; min-width: 0; }
+  .elev-card { width: 100%; max-width: 190px; padding: 16px; background: var(--n900); border: 1px solid var(--n800); }
+  .elev-card .ln { height: 6px; background: #2a2a2a; border-radius: 99px; margin-bottom: 7px; }
+  .elev-card .ln:last-child { margin-bottom: 0; width: 60%; }
+  .elev-card--overlay { background: #141414; border-color: #3a3a3a; box-shadow: 0 8px 24px rgba(0,0,0,.55); }
+
+  /* icons */
+  .icon-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+  .icon-cell { border: 1px solid var(--hair); background: #050505; padding: 16px 8px 10px; text-align: center; }
+  .icon-cell svg { width: 24px; height: 24px; margin: 0 auto 8px; display: block; color: var(--n100); }
+  .icon-cell span { font-family: var(--mono); font-size: 9px; letter-spacing: .05em; color: var(--n500); }
+  .icon-sizes { display: flex; align-items: flex-end; gap: 32px; padding: 6px 0; }
+  .icon-sizes div { text-align: center; }
+  .icon-sizes svg { display: block; margin: 0 auto 8px; color: var(--white); }
+  .icon-sizes span { font-family: var(--mono); font-size: 9.5px; color: var(--n500); }
+
+  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .btn {
+    height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid transparent;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: -0.005em;
+    cursor: pointer; white-space: nowrap;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn--primary { background: var(--white); color: var(--black); }
+  .btn--primary:hover { background: var(--n200); }
+  .btn--secondary { background: transparent; color: var(--white); border-color: var(--n700); }
+  .btn--secondary:hover { border-color: var(--n500); background: var(--n900); }
+  .btn--ghost { background: transparent; color: var(--n300); }
+  .btn--ghost:hover { background: var(--n850); color: var(--white); }
+  .btn--disabled { background: var(--n850); color: var(--n600); border-color: var(--n800); cursor: not-allowed; }
+  .btn--sm { height: 32px; padding: 0 12px; font-size: 13px; }
+  .btn--lg { height: 48px; padding: 0 20px; font-size: 15px; }
+  .btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+  .control-note { margin: 18px 0 0; font-size: 13px; line-height: 1.55; color: var(--n400); }
+
+  /* accessibility */
+  .a11y-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .a11y { border-top: 1px solid var(--n700); padding-top: 16px; }
+  .a11y .n { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--n500); }
+  .a11y h3 { margin: 8px 0 7px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .a11y p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--n300); }
+  .a11y code { font-family: var(--mono); font-size: 11.5px; color: var(--n100); }
+
+  /* tokens */
+  .token-code { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .token-code > * { min-width: 0; }
+  .code {
+    margin: 0; padding: 22px 24px; background: #050505; border: 1px solid var(--n800);
+    font-family: var(--mono); font-size: 11px; line-height: 1.7; color: var(--n300);
+    overflow-x: auto; white-space: pre; tab-size: 2;
+  }
+  .code .c { color: #8f8f8f; }
+  .code .v { color: #e6e6e6; }
+
+  /* review */
+  .review { padding: 86px 0 70px; border-bottom: 0; }
+  .review-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+  .review h2 { margin: 18px 0 0; font-size: clamp(34px, 3.6vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.04; }
+  .review h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.012em; }
+  .review p.copy { margin: 20px 0 0; color: var(--n300); font-size: 15.5px; line-height: 1.62; max-width: 48ch; }
+  .decisions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--n800); }
+  .decisions li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--hair); }
+  .decisions .n { font-family: var(--mono); font-size: 11px; color: var(--n500); }
+  .decisions h3 { margin: 0 0 3px; font-size: 15px; font-weight: 600; }
+  .decisions p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--n300); }
+  .chip { font-family: var(--mono); font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--white); border: 1px solid #5a5a5a; padding: 4px 8px; white-space: nowrap; }
+  .gate-note { margin-top: 28px; padding: 16px 18px; border-left: 2px solid var(--n500); background: #070707; font-family: var(--mono); font-size: 11.5px; line-height: 1.7; color: var(--n300); }
+  .gate-note b { color: var(--white); font-weight: 500; }
+
+  footer { padding: 28px 0 36px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer .label { color: var(--n500); font-size: 10.5px; }
+
+  @media (max-width: 1100px) {
+    .cover-copy { grid-column: 1 / span 6; }
+    .cover-art { grid-column: 7 / span 6; }
+    .ramp { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .scale-row { grid-template-columns: 110px 210px minmax(0, 1fr); }
+    .type-rules { grid-template-columns: 1fr; }
+    .icon-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (max-width: 940px) {
+    .wrap { padding: 0 28px; }
+    .sec { padding: 76px 0 84px; }
+    .sec-head { grid-template-columns: 1fr; gap: 14px; }
+    .cover-grid { grid-template-columns: 1fr; gap: 36px; }
+    .cover-copy, .cover-art { grid-column: 1 / -1; }
+    .semantic-grid, .type-rules, .focus-demo, .elev-row, .review-grid, .token-code { grid-template-columns: 1fr; }
+    .family-strip { grid-template-columns: 1fr; }
+    .scale-row { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
+    .scale-sample .t { white-space: normal; }
+    .a11y-grid { grid-template-columns: 1fr 1fr; }
+    .topbar .label { display: none; }
+    .shell { grid-template-columns: 140px minmax(0, 1fr); }
+    .shell .pane:last-child { display: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .sec { padding: 62px 0 70px; }
+    .topbar .wrap { height: 64px; }
+    .cover { padding: 46px 0 60px; }
+    .ramp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .glance-swatches { grid-template-columns: repeat(5, 1fr); height: 64px; }
+    .glance-type .gt-a { font-size: 34px; }
+    .glance-type .gt-b { font-size: 32px; }
+    .family, .pad { padding: 22px 20px; }
+    .icon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .a11y-grid { grid-template-columns: 1fr; }
+    .rule-list li { grid-template-columns: 1fr; gap: 4px; }
+    .sem-row { grid-template-columns: 20px minmax(0, 1fr) 68px; }
+    .sem-row .ratio { display: none; }
+    .decisions li { grid-template-columns: 24px minmax(0, 1fr); }
+    .decisions .chip { grid-column: 2; justify-self: start; margin-top: 5px; }
+    .scale-row { padding: 16px 0; }
+    .t-display { font-size: 56px; }
+    .t-display-l { font-size: 40px; }
+    .t-h1 { font-size: 32px; }
+    .t-h2 { font-size: 24px; }
+    .space-row { grid-template-columns: 74px 60px minmax(0, 1fr); }
+    .grid-frame { height: 130px; }
+    .grid-margin { width: 16px; }
+    .grid-cols { gap: 8px; }
+    .shell { grid-template-columns: 1fr; height: 190px; }
+    .shell .pane:first-child { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="brand.html" aria-label="OpenHarness design sheets">
+      <img src="../assets/brand/openharness-symbol-inverse.svg" alt="" width="26" height="26">
+      <span>OpenHarness</span>
+    </a>
+    <p class="label label--dim">Phase 1 · Deliverable B — Design foundations · <a class="sheet-link" href="brand.html">A — Brand</a></p>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= COVER ================= -->
+  <section class="cover">
+    <div class="wrap cover-grid">
+      <div class="cover-copy">
+        <p class="label">OpenHarness — Design foundations / 02</p>
+        <h1>The rules behind <em>the look.</em></h1>
+        <p class="lead">One neutral system underneath every screen: a grayscale ramp with verified contrast, a fixed type scale, a 4-pixel spacing rhythm, a 12-column grid, and a small set of shape, icon and control rules. Nothing decorative, nothing improvised per page.</p>
+        <dl class="cover-meta">
+          <div><dt>Base unit</dt><dd>4 px</dd></div>
+          <div><dt>Grid</dt><dd>12 columns · 24 px gutter</dd></div>
+          <div><dt>Container</dt><dd>1280 px max</dd></div>
+          <div><dt>Contrast target</dt><dd>WCAG 2.1 AA</dd></div>
+        </dl>
+      </div>
+      <div class="cover-art">
+        <div class="glance">
+          <div class="glance-head"><span>System at a glance</span><span>B / foundations</span></div>
+          <div class="glance-body">
+            <div class="glance-swatches" aria-hidden="true">
+              <i style="background:#000"></i><i style="background:#080808"></i><i style="background:#111"></i><i style="background:#222"></i><i style="background:#404040"></i><i style="background:#5a5a5a"></i><i style="background:#808080"></i><i style="background:#c8c8c8"></i><i style="background:#f2f2f2"></i><i style="background:#fff"></i>
+            </div>
+            <div class="glance-type">
+              <span class="gt-a">Aa</span>
+              <span class="gt-b">Aa</span>
+              <span class="gt-c">12 / 4 / 6 / 8</span>
+            </div>
+            <div class="glance-grid" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="glance-foot"><span>Monochrome only</span><span>No colour accents</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 COLOUR ================= -->
+  <section class="sec" id="colour">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num"><b>01</b><p class="label label--dim">Colour</p></div>
+        <div>
+          <h2 class="sec-title">A ramp, <em>not a palette.</em></h2>
+          <p class="sec-intro">Fourteen neutral steps from pure black to pure white. Every interface colour is one of these steps or a semantic alias of one — there are no tints, no brand accent and no coloured state. Hierarchy comes from value and weight, not hue.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Primitive ramp <small>Token names · hex values · higher number = darker</small></h3>
+      <div class="ramp">
+        <div class="swatch"><div class="chipc" style="background:#000000"></div><div class="meta"><b>gray-1000</b><span>#000000</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#080808"></div><div class="meta"><b>gray-950</b><span>#080808</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#111111"></div><div class="meta"><b>gray-900</b><span>#111111</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#171717"></div><div class="meta"><b>gray-850</b><span>#171717</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#222222"></div><div class="meta"><b>gray-800</b><span>#222222</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#404040"></div><div class="meta"><b>gray-700</b><span>#404040</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#5a5a5a"></div><div class="meta"><b>gray-600</b><span>#5A5A5A</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#808080"></div><div class="meta"><b>gray-500</b><span>#808080</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#a3a3a3"></div><div class="meta"><b>gray-400</b><span>#A3A3A3</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#c8c8c8"></div><div class="meta"><b>gray-300</b><span>#C8C8C8</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#e0e0e0"></div><div class="meta"><b>gray-200</b><span>#E0E0E0</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#f2f2f2"></div><div class="meta"><b>gray-100</b><span>#F2F2F2</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#fafafa"></div><div class="meta"><b>gray-50</b><span>#FAFAFA</span></div></div>
+        <div class="swatch"><div class="chipc" style="background:#ffffff"></div><div class="meta"><b>gray-0</b><span>#FFFFFF</span></div></div>
+      </div>
+
+      <h3 class="sub sub--spaced">Semantic aliases <small>What the interface actually references</small></h3>
+      <div class="semantic-grid">
+        <div class="panel pad">
+          <p class="card-title"><b>Dark theme · default</b><span>app + landing</span></p>
+          <div class="sem-row"><span class="dotc" style="background:#080808"></span><div class="role">Background base<small>--surface-base</small></div><span class="hex">#080808</span><span class="ratio">gray-950</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#111111"></span><div class="role">Surface<small>--surface-raised</small></div><span class="hex">#111111</span><span class="ratio">gray-900</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#171717"></span><div class="role">Surface, active<small>--surface-active</small></div><span class="hex">#171717</span><span class="ratio">gray-850</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#222222"></span><div class="role">Divider / hairline<small>--border-subtle</small></div><span class="hex">#222222</span><span class="ratio">gray-800</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#404040"></span><div class="role">Card edge<small>--border-default</small></div><span class="hex">#404040</span><span class="ratio">gray-700</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#808080"></span><div class="role">Control boundary<small>--border-interactive</small></div><span class="hex">#808080</span><span class="ratio">gray-500</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#ffffff"></span><div class="role">Primary text<small>--text-primary</small></div><span class="hex">#FFFFFF</span><span class="ratio">gray-0</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#c8c8c8"></span><div class="role">Secondary text<small>--text-secondary</small></div><span class="hex">#C8C8C8</span><span class="ratio">gray-300</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#a3a3a3"></span><div class="role">Tertiary text<small>--text-tertiary</small></div><span class="hex">#A3A3A3</span><span class="ratio">gray-400</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#808080"></span><div class="role">Metadata<small>--text-meta</small></div><span class="hex">#808080</span><span class="ratio">gray-500</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#5a5a5a"></span><div class="role">Disabled<small>--text-disabled</small></div><span class="hex">#5A5A5A</span><span class="ratio">gray-600</span></div>
+        </div>
+
+        <div class="panel panel--paper pad">
+          <p class="card-title"><b>Light theme · secondary</b><span>documents + light surfaces</span></p>
+          <div class="sem-row"><span class="dotc" style="background:#f2f2f2"></span><div class="role">Background base<small>--surface-base</small></div><span class="hex">#F2F2F2</span><span class="ratio">gray-100</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#ffffff"></span><div class="role">Surface<small>--surface-raised</small></div><span class="hex">#FFFFFF</span><span class="ratio">gray-0</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#fafafa"></span><div class="role">Surface, active<small>--surface-active</small></div><span class="hex">#FAFAFA</span><span class="ratio">gray-50</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#e0e0e0"></span><div class="role">Divider / hairline<small>--border-subtle</small></div><span class="hex">#E0E0E0</span><span class="ratio">gray-200</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#a3a3a3"></span><div class="role">Card edge<small>--border-default</small></div><span class="hex">#A3A3A3</span><span class="ratio">gray-400</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#5a5a5a"></span><div class="role">Control boundary<small>--border-interactive</small></div><span class="hex">#5A5A5A</span><span class="ratio">gray-600</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#111111"></span><div class="role">Primary text<small>--text-primary</small></div><span class="hex">#111111</span><span class="ratio">gray-900</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#404040"></span><div class="role">Secondary text<small>--text-secondary</small></div><span class="hex">#404040</span><span class="ratio">gray-700</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#5a5a5a"></span><div class="role">Tertiary text<small>--text-tertiary</small></div><span class="hex">#5A5A5A</span><span class="ratio">gray-600</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#5a5a5a"></span><div class="role">Metadata<small>--text-meta</small></div><span class="hex">#5A5A5A</span><span class="ratio">gray-600</span></div>
+          <div class="sem-row"><span class="dotc" style="background:#808080"></span><div class="role">Disabled<small>--text-disabled</small></div><span class="hex">#808080</span><span class="ratio">gray-500</span></div>
+        </div>
+      </div>
+
+      <div class="contrast-wrap">
+        <table class="contrast">
+          <caption>Contrast audit · computed from the hex values with WCAG 2.1 relative luminance</caption>
+          <thead>
+            <tr><th scope="col">Foreground / background</th><th scope="col">Ratio</th><th scope="col">Normal text ≥ 4.5</th><th scope="col">Large text / UI ≥ 3.0</th><th scope="col">Permitted use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="pair">#FFFFFF on #080808</td><td class="num">20.03:1</td><td><span class="badge badge--pass">Pass</span></td><td><span class="badge badge--pass">Pass</span></td><td>Primary text, headings, focus ring</td></tr>
+            <tr><td class="pair">#C8C8C8 on #080808</td><td class="num">11.97:1</td><td><span class="badge badge--pass">Pass</span></td><td><span class="badge badge--pass">Pass</span></td><td>Secondary text, long-form body</td></tr>
+            <tr><td class="pair">#A3A3A3 on #080808</td><td class="num">7.94:1</td><td><span class="badge badge--pass">Pass</span></td><td><span class="badge badge--pass">Pass</span></td><td>Tertiary text, icons</td></tr>
+            <tr><td class="pair">#808080 on #080808</td><td class="num">5.07:1</td><td><span class="badge badge--pass">Pass</span></td><td><span class="badge badge--pass">Pass</span></td><td>Metadata, 12 px labels, interactive borders</td></tr>
+            <tr><td class="pair">#5A5A5A on #080808</td><td class="num">2.90:1</td><td><span class="badge badge--fail">Fail</span></td><td><span class="badge badge--fail">Fail</span></td><td>Disabled controls only — never body text</td></tr>
+            <tr><td class="pair">#111111 on #F2F2F2</td><td class="num">16.87:1</td><td><span class="badge badge--pass">Pass</span></td><td><span class="badge badge--pass">Pass</span></td><td>Primary text on light surfaces</td></tr>
+            <tr><td class="pair">#404040 on #F2F2F2</td><td class="num">9.26:1</td><td><span class="badge badge--pass">Pass</span></td><td><span class="badge badge--pass">Pass</span></td><td>Secondary text on light surfaces</td></tr>
+            <tr><td class="pair">#5A5A5A on #F2F2F2</td><td class="num">6.16:1</td><td><span class="badge badge--pass">Pass</span></td><td><span class="badge badge--pass">Pass</span></td><td>Tertiary and metadata on light surfaces</td></tr>
+            <tr><td class="pair">#808080 on #F2F2F2</td><td class="num">3.53:1</td><td><span class="badge badge--fail">Fail</span></td><td><span class="badge badge--pass">Pass</span></td><td>Large text, icons and borders only</td></tr>
+            <tr><td class="pair">#FFFFFF on #111111</td><td class="num">18.88:1</td><td><span class="badge badge--pass">Pass</span></td><td><span class="badge badge--pass">Pass</span></td><td>Text on raised dark surfaces</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="type-rules" style="margin-top: 32px;">
+        <div class="panel pad">
+          <p class="card-title"><b>Colour rules</b><span>always</span></p>
+          <ul class="rule-list">
+            <li><b>Ramp only</b><span>Use a ramp step or a semantic alias. Never mix an arbitrary hex into a component.</span></li>
+            <li><b>Hierarchy</b><span>Value carries hierarchy: primary, secondary, tertiary, metadata. No hue, no tint, no opacity tricks on text.</span></li>
+            <li><b>Controls</b><span>Interactive boundaries use <strong>#808080 on dark</strong> or <strong>#5A5A5A on light</strong> to clear 3:1. Hairlines are decorative only.</span></li>
+            <li><b>State</b><span>Error, warning and success are words plus icon plus shape — never colour. See Deliverable E for the full state matrix.</span></li>
+          </ul>
+        </div>
+        <div class="panel pad">
+          <p class="card-title"><b>Light &amp; dark</b><span>same tokens, swapped values</span></p>
+          <ul class="rule-list">
+            <li><b>Default</b><span>The app defaults to the dark theme. The light theme is a complete peer, not an afterthought.</span></li>
+            <li><b>Body glare</b><span>For long conversation text, <strong>#C8C8C8 on #080808</strong> is preferred over pure white; reserve #FFFFFF for headings and emphasis.</span></li>
+            <li><b>Images</b><span>Artwork is monochrome by construction. Never place the mark or UI text over a mid-grey or textured field.</span></li>
+            <li><b>Exports</b><span>Favicon and app icon keep the black tile in both themes so the mark never disappears into dark browser chrome.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 TYPOGRAPHY ================= -->
+  <section class="sec" id="type">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num"><b>02</b><p class="label label--dim">Typography</p></div>
+        <div>
+          <h2 class="sec-title">A fixed scale, <em>set by role.</em></h2>
+          <p class="sec-intro">Ten roles, each with one desktop and one mobile size. The specimen uses the recommended pairing from Deliverable A; the token names and sizes are font-agnostic, so the scale holds either way if you prefer Space Grotesk for display and wordmark.</p>
+        </div>
+      </div>
+
+      <div class="family-strip">
+        <div class="family">
+          <div class="glyph" aria-hidden="true">Aa</div>
+          <h3>Manrope</h3>
+          <p>Display, headings, UI and body · weights 400 / 500 / 600</p>
+          <div class="fam-meta">--font-sans<br>fallback: system-ui, "Segoe UI", sans-serif</div>
+        </div>
+        <div class="family">
+          <div class="glyph glyph--serif" aria-hidden="true">Aa</div>
+          <h3>Instrument Serif Italic</h3>
+          <p>Editorial emphasis — one phrase per view · weight 400 italic</p>
+          <div class="fam-meta">--font-serif<br>fallback: Georgia, "Times New Roman", serif</div>
+        </div>
+        <div class="family">
+          <div class="glyph glyph--mono" aria-hidden="true">Aa</div>
+          <h3>IBM Plex Mono</h3>
+          <p>Labels, metadata, timestamps, code · weights 400 / 500</p>
+          <div class="fam-meta">--font-mono<br>fallback: ui-monospace, Consolas, monospace</div>
+        </div>
+      </div>
+
+      <div class="scale-table" aria-label="Type scale">
+        <div class="scale-row">
+          <div class="scale-token">Display XL</div>
+          <div class="scale-spec"><span>Desktop</span> 92 / 0.92 / −0.045em<br><span>Mobile</span> 56 / 0.95 / −0.04em<br>500 · hero only</div>
+          <div class="scale-sample"><span class="t t-display">From Answers to<br><em>Understanding.</em></span></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-token">Display L</div>
+          <div class="scale-spec"><span>Desktop</span> 56 / 1.02 / −0.035em<br><span>Mobile</span> 40 / 1.04 / −0.03em<br>500 · secondary hero, CTA</div>
+          <div class="scale-sample"><span class="t t-display-l">Explore ideas in depth.</span></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-token">Heading 1</div>
+          <div class="scale-spec"><span>Desktop</span> 40 / 1.12 / −0.025em<br><span>Mobile</span> 32 / 1.14 / −0.025em<br>600 · page + section titles</div>
+          <div class="scale-sample"><span class="t t-h1">Connected understanding</span></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-token">Heading 2</div>
+          <div class="scale-spec"><span>Desktop</span> 28 / 1.2 / −0.015em<br><span>Mobile</span> 24 / 1.22 / −0.015em<br>600 · sub-sections</div>
+          <div class="scale-sample"><span class="t t-h2">A conversation you can follow</span></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-token">Heading 3</div>
+          <div class="scale-spec"><span>Desktop</span> 20 / 1.3 / −0.008em<br><span>Mobile</span> 18 / 1.3 / −0.008em<br>600 · card + panel titles</div>
+          <div class="scale-sample"><span class="t t-h3">Reasoning summary</span></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-token">Body L</div>
+          <div class="scale-spec"><span>Desktop</span> 18 / 1.6 / 0<br><span>Mobile</span> 17 / 1.6 / 0<br>400 · landing intro copy</div>
+          <div class="scale-sample"><span class="t t-body-l">An open learning environment to explore, reason, and build real understanding.</span></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-token">Body</div>
+          <div class="scale-spec"><span>Desktop</span> 16 / 1.55 / 0<br><span>Mobile</span> 16 / 1.55 / 0<br>400 · conversation + UI copy</div>
+          <div class="scale-sample"><span class="t t-body">Ask a question, test an idea, or work through a problem step by step.</span></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-token">Small</div>
+          <div class="scale-spec"><span>Desktop</span> 14 / 1.45 / 0<br><span>Mobile</span> 13 / 1.45 / 0<br>400 · metadata, hints, captions</div>
+          <div class="scale-sample"><span class="t t-small">Sessions are saved to your history automatically.</span></div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-token">Label</div>
+          <div class="scale-spec"><span>Desktop</span> 12 / 1.35 / 0.12em<br><span>Mobile</span> 11 / 1.35 / 0.12em<br>Mono 500 · uppercase eyebrow</div>
+          <div class="scale-sample"><span class="t t-label">AI / Learning / Reasoning</span></div>
+        </div>
+        <div class="scale-row" style="border-bottom: 0;">
+          <div class="scale-token">Mono</div>
+          <div class="scale-spec"><span>Desktop</span> 13 / 1.5 / 0<br><span>Mobile</span> 12 / 1.5 / 0<br>Mono 400 · code, ids, timings</div>
+          <div class="scale-sample"><span class="t t-mono">12:04 · session_01 · provider/model · 0123456789 { } =&gt;</span></div>
+        </div>
+      </div>
+
+      <div class="type-rules">
+        <div class="panel pad">
+          <p class="card-title"><b>Measure &amp; hierarchy</b><span>editorial rules</span></p>
+          <ul class="rule-list">
+            <li><b>Line length</b><span>Display 12–20 characters per line; headings 24–36; body 60–68 (<strong>max 680 px</strong> at 16 px).</span></li>
+            <li><b>Emphasis</b><span>One serif italic phrase per view — usually the last word or two of a heading. Never italic serif in buttons, messages or metadata.</span></li>
+            <li><b>Casing</b><span>Sentence case for headings, buttons and messages. The only uppercase is the 12 px mono label.</span></li>
+            <li><b>Weights</b><span>400 for body, 500 for display and medium emphasis, 600 for headings and buttons. 700 is reserved for the raster fallback only.</span></li>
+            <li><b>Alignment</b><span>Left-aligned by default. Centred only for the new-chat greeting and empty states.</span></li>
+          </ul>
+        </div>
+        <div class="panel pad">
+          <p class="card-title"><b>Rhythm &amp; technical</b><span>sets once, reused</span></p>
+          <ul class="rule-list">
+            <li><b>Line height</b><span>Tightens as size grows: 0.92–1.04 display, 1.12–1.3 headings, 1.55–1.6 body, 1.45 small.</span></li>
+            <li><b>Tracking</b><span>Negative only for large sans text; never track body copy. Labels use <code class="mono">0.12em</code>.</span></li>
+            <li><b>Numerals</b><span>Use <code class="mono">font-variant-numeric: tabular-nums</code> in timestamps, tables and token counts so columns do not jump.</span></li>
+            <li><b>Text in UI</b><span>Never below 12 px; conversation body stays at 16 px on every breakpoint.</span></li>
+            <li><b>Font loading</b><span>Self-host WOFF2 with <code class="mono">font-display: swap</code> in implementation. Specimens may load Google Fonts; production must not depend on it.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 SPACE & LAYOUT ================= -->
+  <section class="sec" id="space">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num"><b>03</b><p class="label label--dim">Space &amp; layout</p></div>
+        <div>
+          <h2 class="sec-title">A 4-pixel rhythm, <em>a 12-column frame.</em></h2>
+          <p class="sec-intro">Spacing is a closed scale on a 4 px base. Layout uses one 12-column grid, one 1280 px container and four breakpoints. Density comes from which steps you use, not from inventing values.</p>
+        </div>
+      </div>
+
+      <div class="type-rules" style="margin-top: 0;">
+        <div class="panel pad">
+          <p class="card-title"><b>Spacing scale</b><span>px · token</span></p>
+          <div class="space-list">
+            <div class="space-row"><span class="tok">space-1</span><span class="val">4 px</span><div class="bar" style="width:10px"></div></div>
+            <div class="space-row"><span class="tok">space-2</span><span class="val">8 px</span><div class="bar" style="width:20px"></div></div>
+            <div class="space-row"><span class="tok">space-3</span><span class="val">12 px</span><div class="bar" style="width:30px"></div></div>
+            <div class="space-row"><span class="tok">space-4</span><span class="val">16 px</span><div class="bar" style="width:40px"></div></div>
+            <div class="space-row"><span class="tok">space-5</span><span class="val">24 px</span><div class="bar" style="width:60px"></div></div>
+            <div class="space-row"><span class="tok">space-6</span><span class="val">32 px</span><div class="bar" style="width:80px"></div></div>
+            <div class="space-row"><span class="tok">space-7</span><span class="val">48 px</span><div class="bar" style="width:120px"></div></div>
+            <div class="space-row"><span class="tok">space-8</span><span class="val">64 px</span><div class="bar" style="width:160px"></div></div>
+            <div class="space-row"><span class="tok">space-9</span><span class="val">80 px</span><div class="bar" style="width:200px"></div></div>
+            <div class="space-row"><span class="tok">space-10</span><span class="val">96 px</span><div class="bar" style="width:240px"></div></div>
+            <div class="space-row"><span class="tok">space-11</span><span class="val">128 px</span><div class="bar" style="width:320px"></div></div>
+          </div>
+          <p class="control-note">Bars are drawn at 2.5 px per spacing pixel. Use 4–16 for in-component spacing, 24–32 between blocks, 48–64 inside sections, 80–128 between major sections. Section padding: <span class="mono">96 / 64</span> desktop / mobile.</p>
+        </div>
+        <div class="panel pad">
+          <p class="card-title"><b>Spacing rules</b><span>how to pick a step</span></p>
+          <ul class="rule-list">
+            <li><b>4 px base</b><span>All margins, paddings, gaps and sizes are multiples of 4. Never use 5, 10, 18 or arbitrary pixel nudges in layout.</span></li>
+            <li><b>1 px exceptions</b><span>Hairlines, focus rings and 2 px micro-adjustments are the only non-4 values.</span></li>
+            <li><b>Related things</b><span>Space inside a group is smaller than space between groups. Label-to-field <span class="mono">8</span>, field-to-next <span class="mono">16</span>, block-to-block <span class="mono">32</span>.</span></li>
+            <li><b>Rhythm</b><span>Use a few steps repeatedly (8, 16, 24, 48) rather than many sizes once.</span></li>
+            <li><b>Touch</b><span>Minimum hit target 44 × 44 px on touch; visual control can stay 32–40 px with padding.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub sub--spaced">12-column grid <small>Columns, gutters and margins at desktop</small></h3>
+      <div class="grid-demo">
+        <div class="grid-frame" aria-hidden="true">
+          <div class="grid-margin"><span>40</span></div>
+          <div class="grid-cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="grid-margin"><span>40</span></div>
+        </div>
+        <div class="grid-note"><span>Container 1280 px · content 1200 px</span><span>12 columns · 24 px gutter</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec">
+          <caption>Containers &amp; shell measurements</caption>
+          <thead><tr><th>Region</th><th>Max width</th><th>Padding / sizes</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td>Landing container</td><td class="m">1280 px</td><td class="m">40 / 32 / 28 / 20 px</td><td>Same left and right edge for nav, hero and every section. Grid spans must land on column lines.</td></tr>
+            <tr><td>App shell</td><td class="m">100%</td><td class="m">sidebar 264 px · right panel 320 px</td><td>Sidebar docked from 940 px; off-canvas below. Right panel appears only at 1280 px and above, and only when opened.</td></tr>
+            <tr><td>Conversation column</td><td class="m">760 px</td><td class="m">16 px side padding</td><td>Centred in the workspace. Messages and composer share the same left and right edge.</td></tr>
+            <tr><td>Reading measure</td><td class="m">680 px</td><td class="m">—</td><td>Paragraphs inside answers cap at 680 px even when the thread column is wider.</td></tr>
+            <tr><td>App header</td><td class="m">100%</td><td class="m">56 px desktop · 52 px mobile</td><td>One row: panel toggle, thread title, model selector, overflow. Sticky at the top of the workspace.</td></tr>
+            <tr><td>Settings / dialogs</td><td class="m">640 px / 480 px</td><td class="m">32 px padding desktop · 20 px mobile</td><td>Centred overlay with dimmed backdrop; never a full-width sheet on desktop.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub sub--spaced">App shell <small>Sidebar + thread + optional contextual panel</small></h3>
+      <div class="layout-diagram" role="img" aria-label="Wireframe of the app shell: 264 pixel sidebar, flexible 760 pixel conversation column, optional 320 pixel right panel.">
+        <div class="shell" aria-hidden="true">
+          <div class="pane">
+            <span class="lbl">Sidebar · 264</span>
+            <div class="ln w70"></div>
+            <div class="ln w40"></div>
+            <div class="ln w90" style="margin-top: 10px;"></div>
+            <div class="ln w70"></div>
+            <div class="ln w90"></div>
+            <div class="ln w40"></div>
+          </div>
+          <div class="pane thread">
+            <span class="lbl">Thread · max 760</span>
+            <div class="art"></div>
+            <div class="composer"></div>
+          </div>
+          <div class="pane">
+            <span class="lbl">Panel · 320</span>
+            <div class="ln w70"></div>
+            <div class="ln w90"></div>
+            <div class="ln w70"></div>
+            <div class="ln w40"></div>
+          </div>
+        </div>
+        <div class="grid-note"><span>Sidebar docked ≥ 940 px · off-canvas below</span><span>Right panel ≥ 1280 px only</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec">
+          <caption>Breakpoints · mobile-first</caption>
+          <thead><tr><th>Name</th><th>Range</th><th>Grid</th><th>Margins / gutter</th><th>Behaviour</th></tr></thead>
+          <tbody>
+            <tr><td>sm · Mobile</td><td class="m">&lt; 600 px</td><td class="m">4 cols</td><td class="m">20 / 16 px</td><td>Single column. Sidebar off-canvas. Landing illustration stacks below hero copy at 220–280 px. Composer pinned to the bottom safe area.</td></tr>
+            <tr><td>md · Tablet</td><td class="m">600–939 px</td><td class="m">8 cols</td><td class="m">28 / 20 px</td><td>Two-up cards where content allows. Sidebar becomes an overlay drawer. Illustration ~320 px. Conversation stays centred.</td></tr>
+            <tr><td>lg · Small desktop</td><td class="m">940–1279 px</td><td class="m">12 cols</td><td class="m">32 / 24 px</td><td>Sidebar docked at 264 px. No right panel. Landing uses full 12-col grid with fixed container gutters.</td></tr>
+            <tr><td>xl · Desktop</td><td class="m">1280–1599 px</td><td class="m">12 cols</td><td class="m">40 / 24 px</td><td>Full layout. Optional 320 px right panel. Landing container caps at 1280 px.</td></tr>
+            <tr><td>2xl · Wide</td><td class="m">≥ 1600 px</td><td class="m">12 cols</td><td class="m">40 / 24 px</td><td>Same 1280 px content, centred. Extra space stays empty; do not stretch measure or add columns.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="control-note">Breakpoints are written as <span class="mono">min-width: 600 / 940 / 1280 / 1600</span> in implementation. The three decision boundaries that change structure are 600 (single → multiple columns), 940 (sidebar docks) and 1280 (right panel becomes available).</p>
+    </div>
+  </section>
+
+  <!-- ================= 04 SHAPE & SURFACE ================= -->
+  <section class="sec" id="shape">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num"><b>04</b><p class="label label--dim">Shape &amp; surface</p></div>
+        <div>
+          <h2 class="sec-title">Flat by default, <em>rounded only where handled.</em></h2>
+          <p class="sec-intro">Surfaces are defined by one-pixel borders and spacing, not shadows. Corner radius is modest and consistent: squares stay square in editorial artwork, controls take a small radius, and containers step up one size at a time.</p>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <p class="card-title"><b>Radius scale</b><span>px · tokens</span></p>
+        <div class="radius-row">
+          <div class="radius-item"><div class="sq" style="border-radius: 0;"></div><b>0</b><span>radius-none</span></div>
+          <div class="radius-item"><div class="sq" style="border-radius: 4px;"></div><b>4</b><span>radius-xs</span></div>
+          <div class="radius-item"><div class="sq" style="border-radius: 6px;"></div><b>6</b><span>radius-sm</span></div>
+          <div class="radius-item"><div class="sq" style="border-radius: 8px;"></div><b>8</b><span>radius-md</span></div>
+          <div class="radius-item"><div class="sq" style="border-radius: 12px;"></div><b>12</b><span>radius-lg</span></div>
+          <div class="radius-item"><div class="sq" style="border-radius: 16px;"></div><b>16</b><span>radius-xl</span></div>
+          <div class="radius-item"><div class="sq" style="border-radius: 999px;"></div><b>full</b><span>radius-full</span></div>
+        </div>
+        <ul class="rule-list" style="margin-top: 28px;">
+          <li><b>Mapping</b><span>4 tags and chips inside controls · 6 buttons, inputs, selects · 8 cards, menus, attachments · 12 panels, message composer, illustration frames · 16 large media containers only · full pills, avatars, status dots.</span></li>
+          <li><b>Nesting</b><span>If a rounded container has padding on all sides, inner radius = outer radius − padding (clamped to ≥ 0). Avoid a rounded card inside another rounded card inside a third.</span></li>
+          <li><b>No blobs</b><span>No pill-shaped buttons, no organic corner shapes, no radius on page sections. The pixel-step brand mark is never rounded.</span></li>
+        </ul>
+      </div>
+
+      <div class="type-rules" style="margin-top: 24px;">
+        <div class="panel pad">
+          <p class="card-title"><b>Borders</b><span>1 px unless stated</span></p>
+          <div class="table-wrap" style="border: 0; margin-top: 0;">
+            <table class="spec" style="min-width: 0;">
+              <thead><tr><th>Token</th><th>Dark</th><th>Light</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td>border-subtle</td><td class="m">#222222</td><td class="m">#E0E0E0</td><td>Dividers, table rows, decorative section rules</td></tr>
+                <tr><td>border-default</td><td class="m">#404040</td><td class="m">#A3A3A3</td><td>Card and panel edges, secondary buttons at rest</td></tr>
+                <tr><td>border-interactive</td><td class="m">#808080</td><td class="m">#5A5A5A</td><td>Inputs, selects, checkboxes, focusable boundaries</td></tr>
+                <tr><td>border-strong</td><td class="m">#FFFFFF</td><td class="m">#000000</td><td>Focused field, selected item, error field (2 px); focus ring</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="control-note">Subtle and default edges are decorative. Anything a user must identify as an interactive boundary uses <strong style="color: var(--n100);">border-interactive</strong> so it clears 3:1 against the background.</p>
+        </div>
+        <div class="panel pad">
+          <p class="card-title"><b>Elevation &amp; layers</b><span>flat, then overlay only</span></p>
+          <div class="elev-row">
+            <div class="elev-stage"><div class="elev-card"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+            <div class="elev-stage"><div class="elev-card elev-card--overlay"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+          </div>
+          <div class="grid-note"><span>Flat · border only</span><span>Overlay · shadow + border</span></div>
+          <ul class="rule-list" style="margin-top: 18px;">
+            <li><b>Cards</b><span>No drop shadow on cards, panels or landing sections. Use border and spacing.</span></li>
+            <li><b>Overlays</b><span>Menus, dialogs, popovers and toasts: <code class="mono">0 8px 24px rgba(0,0,0,.55)</code> dark, <code class="mono">0 8px 24px rgba(0,0,0,.12)</code> light, plus a 1 px border.</span></li>
+            <li><b>Z-index</b><span>base 0 · sticky 10 · dropdown 20 · overlay 30 · dialog 40 · toast 50 · tooltip 60. No arbitrary values.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub sub--spaced">Boundary, focus &amp; error <small>Monochrome signals: shape, weight, icon and text carry state</small></h3>
+      <div class="panel pad">
+        <div class="focus-demo">
+          <div class="field">
+            <label for="f-default">Model</label>
+            <input class="input" id="f-default" type="text" value="Claude Sonnet" readonly aria-describedby="h-default">
+            <span class="msg" id="h-default">Default · 1 px interactive border</span>
+          </div>
+          <div class="field">
+            <label for="f-focus">Model · focus</label>
+            <input class="input input--focus" id="f-focus" type="text" value="Claude Sonnet" readonly>
+            <span class="msg">Focus · 2 px ring, 2 px offset</span>
+          </div>
+          <div class="field">
+            <label for="f-error">Model</label>
+            <input class="input input--error" id="f-error" type="text" value="" aria-invalid="true" aria-describedby="h-error">
+            <span class="msg" id="h-error" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+              <b>Error</b> Choose a model to start chatting.
+            </span>
+          </div>
+          <div class="field">
+            <label for="f-dis">Model · disabled</label>
+            <input class="input" id="f-dis" type="text" value="Not available offline" disabled style="border-color:#222; color:#5a5a5a; background:#0d0d0d;">
+            <span class="msg">Disabled · stated in text, not only dimmed</span>
+          </div>
+        </div>
+        <p class="control-note">The focus ring is always <span class="mono">2 px solid</span> in the primary text colour with <span class="mono">2 px</span> offset; it must be visible on every interactive element in both themes and must not be removed without an equally visible replacement. Errors always pair the mark with a word and an icon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 ICONS & CONTROLS ================= -->
+  <section class="sec" id="icons">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num"><b>05</b><p class="label label--dim">Icons &amp; controls</p></div>
+        <div>
+          <h2 class="sec-title">One line weight, <em>one metric.</em></h2>
+          <p class="sec-intro">Icons are drawn on a 24-unit grid with a 1.5-unit stroke, round caps and joins, and 2 units of live padding. They inherit the text colour and never carry their own. Controls use fixed heights and the radius tokens above; the full component-and-state matrix belongs to Deliverable E.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Interface icon set <small>24 grid · 1.5 stroke · currentColor · 14 core icons</small></h3>
+      <div class="icon-grid">
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>add</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>arrow</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><span>search</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span>settings</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>copy</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L20 6.5"/></svg><span>check</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>chevron</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span>sidebar</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>send</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg><span>stop</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5l-8.4 8.4a5 5 0 01-7.1-7.1l8.5-8.5a3.4 3.4 0 014.8 4.8l-8.5 8.5a1.8 1.8 0 01-2.5-2.5l7.8-7.8"/></svg><span>attach</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>web</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14"/></svg><span>code</span></div>
+        <div class="icon-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>close</span></div>
+      </div>
+
+      <div class="type-rules" style="margin-top: 24px;">
+        <div class="panel pad">
+          <p class="card-title"><b>Sizes &amp; rules</b><span>optical behaviour</span></p>
+          <div class="icon-sizes" aria-hidden="true">
+            <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><span>16 · inline, inputs</span></div>
+            <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><span>20 · buttons, rows</span></div>
+            <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><span>24 · headers, nav</span></div>
+          </div>
+          <ul class="rule-list" style="margin-top: 22px;">
+            <li><b>Stroke</b><span>1.5 units on the 24 grid only. Sizes are 16 / 20 / 24 px; never rescale to 17, 18 or 21.</span></li>
+            <li><b>Colour</b><span><code class="mono">currentColor</code> only. Primary actions inherit their button colour; no filled or two-tone icons (status dots excepted).</span></li>
+            <li><b>Labels</b><span>Icon + text by default. Icon-only buttons need an accessible name and a tooltip; 32 px visual box with 44 px touch padding.</span></li>
+            <li><b>Pairs</b><span>Alert triangle for warnings, circled ! for errors, check for done, stop square for halt, ring spinner for working. Each is always paired with a word.</span></li>
+          </ul>
+        </div>
+
+        <div class="panel pad">
+          <p class="card-title"><b>Control metrics</b><span>buttons + fields</span></p>
+          <div class="table-wrap" style="border: 0; margin-top: 0;">
+            <table class="spec" style="min-width: 0;">
+              <thead><tr><th>Property</th><th>SM</th><th>MD</th><th>LG</th></tr></thead>
+              <tbody>
+                <tr><td>Height</td><td class="m">32 px</td><td class="m">40 px</td><td class="m">48 px</td></tr>
+                <tr><td>Horizontal padding</td><td class="m">12 px</td><td class="m">16 px</td><td class="m">20 px</td></tr>
+                <tr><td>Text / icon gap</td><td class="m">6 px</td><td class="m">8 px</td><td class="m">8 px</td></tr>
+                <tr><td>Label size</td><td class="m">13 / 600</td><td class="m">14 / 600</td><td class="m">15 / 600</td></tr>
+                <tr><td>Icon size</td><td class="m">16 px</td><td class="m">16–20 px</td><td class="m">20 px</td></tr>
+                <tr><td>Radius</td><td class="m">6 px</td><td class="m">6 px</td><td class="m">6 px</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="control-note">One primary action per view (white on dark, black on light). Secondary uses the default border; ghost is text-colour only. Minimum touch target is 44 px even where the visual control is 32 px. Field label sits 8 px above its control, helper or error text 6 px below. Placeholder is never a label.</p>
+        </div>
+      </div>
+
+      <h3 class="sub sub--spaced">Buttons &amp; fields <small>Rest states · hover and disabled shown once · full matrix in Deliverable E</small></h3>
+      <div class="panel pad">
+        <div class="btn-row" style="margin-bottom: 22px;">
+          <button class="btn btn--primary" type="button">New chat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn--secondary" type="button">Export</button>
+          <button class="btn btn--ghost" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg> Copy</button>
+          <button class="btn btn--disabled" type="button" disabled>Send</button>
+          <span class="label label--dim" style="margin-left: auto;">MD · 40 px</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--secondary btn--sm" type="button">Small · 32</button>
+          <button class="btn btn--primary btn--sm" type="button">Save</button>
+          <button class="btn btn--secondary" type="button">Medium · 40</button>
+          <button class="btn btn--primary btn--lg" type="button">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <span class="label label--dim" style="margin-left: auto;">SM / LG</span>
+        </div>
+        <p class="control-note">Static preview: hover, focus and disabled rules are specified above and applied for real in Deliverable E. Disabled text uses <span class="mono">#5A5A5A on #080808</span> (below 4.5:1) by design — disabled controls are exempt, marked with <span class="mono">disabled</span> / <span class="mono">aria-disabled</span>, and never carry information needed to complete a task.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 ACCESSIBILITY ================= -->
+  <section class="sec" id="accessibility">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num"><b>06</b><p class="label label--dim">Accessibility</p></div>
+        <div>
+          <h2 class="sec-title">Readable, reachable, <em>stated in words.</em></h2>
+          <p class="sec-intro">Monochrome removes colour as a shortcut, so every state has to survive on contrast, shape, iconography and language. These are build rules, not aspirations: each one is checkable in the browser before a screen is signed off.</p>
+        </div>
+      </div>
+
+      <div class="a11y-grid">
+        <div class="a11y"><span class="n">01</span><h3>Contrast</h3><p>Normal text ≥ <strong>4.5:1</strong>, large text and UI boundaries ≥ <strong>3:1</strong>, verified from the hex values in the table above. Disabled controls are the only exception and are always labelled as disabled.</p></div>
+        <div class="a11y"><span class="n">02</span><h3>Focus</h3><p>A visible <strong>2 px</strong> ring with <strong>2 px</strong> offset on every interactive element in both themes. Focus order follows reading order; a skip link precedes the app shell.</p></div>
+        <div class="a11y"><span class="n">03</span><h3>Targets</h3><p><strong>44 × 44 px</strong> minimum on touch, <strong>32 × 32 px</strong> on pointer devices, with at least 8 px between adjacent targets. Icon-only buttons get an accessible name.</p></div>
+        <div class="a11y"><span class="n">04</span><h3>Keyboard</h3><p>Every action is reachable without a pointer. <code>Enter</code> sends, <code>Shift+Enter</code> breaks a line, <code>Esc</code> closes overlays, arrow keys move within menus and lists. No keyboard traps.</p></div>
+        <div class="a11y"><span class="n">05</span><h3>Text scaling</h3><p>Layout survives <strong>200%</strong> text zoom and 320 px width without loss of content. Sizes are set in <code>rem</code>; no fixed-height text containers and no clipped conversation text.</p></div>
+        <div class="a11y"><span class="n">06</span><h3>Reduced motion</h3><p><code>prefers-reduced-motion</code> removes transforms, parallax, autoplay and streaming shimmer. The interface remains fully understandable with motion off; details in Deliverable F.</p></div>
+        <div class="a11y"><span class="n">07</span><h3>Semantics</h3><p>Native elements first: <code>button</code>, <code>input</code>, <code>nav</code>, <code>main</code>, headings in order. Streaming status uses a polite live region; decorative artwork uses empty alt text.</p></div>
+        <div class="a11y"><span class="n">08</span><h3>Errors</h3><p>Every error states what happened and how to recover, with an icon and a word — never colour alone. Focus moves to the error summary or the first invalid field.</p></div>
+        <div class="a11y"><span class="n">09</span><h3>No colour-only meaning</h3><p>Status, selection, diff and priority all carry a label, icon or pattern. If a screenshot were printed in grayscale, no meaning would be lost.</p></div>
+      </div>
+
+      <div class="panel pad" style="margin-top: 32px;">
+        <p class="card-title"><b>Sign-off checks</b><span>per screen</span></p>
+        <ul class="rule-list">
+          <li><b>Before review</b><span>Contrast pairs checked · keyboard pass · 200% zoom pass · 320 / 768 / 1440 px pass · reduced-motion pass · focus visible in both themes.</span></li>
+          <li><b>Evidence</b><span>Screenshots at the four reference widths plus a short note of any check that could not be run in the host browser. No claim of a check that was not performed.</span></li>
+          <li><b>Blocking</b><span>Any contrast failure on normal text, invisible focus, pointer-only action or colour-only status blocks the screen from review.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 TOKENS ================= -->
+  <section class="sec" id="tokens">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num"><b>07</b><p class="label label--dim">Token reference</p></div>
+        <div>
+          <h2 class="sec-title">One source, <em>copy-ready.</em></h2>
+          <p class="sec-intro">The values on this sheet in the form implementation will consume. Primitives are defined once; components reference semantic aliases only, so a theme swap or a future adjustment never requires touching a component.</p>
+        </div>
+      </div>
+
+      <div class="token-code">
+        <pre class="code" aria-label="Colour token reference: primitives and semantic themes"><code><span class="c">/* primitives — define once */</span>
+:root {
+  --gray-1000: #000000;
+  --gray-950:  #080808;
+  --gray-900:  #111111;
+  --gray-850:  #171717;
+  --gray-800:  #222222;
+  --gray-700:  #404040;
+  --gray-600:  #5a5a5a;
+  --gray-500:  #808080;
+  --gray-400:  #a3a3a3;
+  --gray-300:  #c8c8c8;
+  --gray-200:  #e0e0e0;
+  --gray-100:  #f2f2f2;
+  --gray-50:   #fafafa;
+  --gray-0:    #ffffff;
+}
+
+<span class="c">/* semantic — dark theme is the default */</span>
+:root {
+  color-scheme: dark;
+  --surface-base: #080808;
+  --surface-raised: #111111;
+  --surface-active: #171717;
+  --border-subtle: #222222;
+  --border-default: #404040;
+  --border-interactive: #808080;
+  --text-primary: #ffffff;
+  --text-secondary: #c8c8c8;
+  --text-tertiary: #a3a3a3;
+  --text-meta: #808080;
+  --text-disabled: #5a5a5a;
+  --focus-ring: #ffffff;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --surface-base: #f2f2f2;
+  --surface-raised: #ffffff;
+  --surface-active: #fafafa;
+  --border-subtle: #e0e0e0;
+  --border-default: #a3a3a3;
+  --border-interactive: #5a5a5a;
+  --text-primary: #111111;
+  --text-secondary: #404040;
+  --text-tertiary: #5a5a5a;
+  --text-meta: #5a5a5a;
+  --text-disabled: #808080;
+  --focus-ring: #000000;
+}</code></pre>
+
+        <pre class="code" aria-label="Type, space, radius, layout and layer token reference"><code><span class="c">/* type */</span>
+:root {
+  --font-sans: "Manrope", system-ui, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --text-display-xl: 5.75rem;  <span class="c">/* 92 */</span>
+  --text-display-l:  3.5rem;   <span class="c">/* 56 */</span>
+  --text-h1:         2.5rem;   <span class="c">/* 40 */</span>
+  --text-h2:         1.75rem;  <span class="c">/* 28 */</span>
+  --text-h3:         1.25rem;  <span class="c">/* 20 */</span>
+  --text-body-l:     1.125rem; <span class="c">/* 18 */</span>
+  --text-body:       1rem;     <span class="c">/* 16 */</span>
+  --text-small:      0.875rem; <span class="c">/* 14 */</span>
+  --text-label:      0.75rem;  <span class="c">/* 12 */</span>
+  --text-mono:       0.8125rem;<span class="c">/* 13 */</span>
+}
+
+<span class="c">/* space — 4 px base */</span>
+:root {
+  --space-1: 4px;   --space-2: 8px;
+  --space-3: 12px;  --space-4: 16px;
+  --space-5: 24px;  --space-6: 32px;
+  --space-7: 48px;  --space-8: 64px;
+  --space-9: 80px;  --space-10: 96px;
+  --space-11: 128px;
+}
+
+<span class="c">/* radius, layout, layers */</span>
+:root {
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  --container: 1280px;
+  --sidebar: 264px;
+  --thread: 760px;
+  --measure: 680px;
+  --panel: 320px;
+  --header: 56px;
+
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-overlay: 30;
+  --z-dialog: 40;
+  --z-toast: 50;
+  --z-tooltip: 60;
+}</code></pre>
+      </div>
+
+      <div class="type-rules" style="margin-top: 24px;">
+        <div class="panel pad">
+          <p class="card-title"><b>Usage rules</b><span>governance</span></p>
+          <ul class="rule-list">
+            <li><b>Aliases only</b><span>Components use semantic tokens. Primitive hex values appear only in the token file and in this sheet.</span></li>
+            <li><b>Theme swap</b><span>Themes override semantic aliases under <code class="mono">[data-theme]</code>; no component contains a theme branch.</span></li>
+            <li><b>No one-offs</b><span>If a value is used three times, it becomes a token. If it is used once, keep it local and explain why in review.</span></li>
+            <li><b>Contrast gate</b><span>Any new or changed colour pair must be added to the contrast audit and pass before merge.</span></li>
+            <li><b>Deprecation</b><span>Alias the old token to the new one, ship, then remove it in the next major pass. Never delete a token in place.</span></li>
+            <li><b>Font pending</b><span><code class="mono">--font-sans</code> stays family-agnostic until the Deliverable A choice is confirmed; the size scale does not change.</span></li>
+          </ul>
+        </div>
+        <div class="panel pad">
+          <p class="card-title"><b>What stays local</b><span>not tokens</span></p>
+          <ul class="rule-list">
+            <li><b>One-off positions</b><span>Absolute coordinates inside artwork or a single illustration are part of the asset, not the layout system.</span></li>
+            <li><b>Component micro-metrics</b><span>Avatar sizes, chip heights and icon-button boxes belong to the component specs in Deliverable E; they may only use values from the scales above.</span></li>
+            <li><b>Illustration internals</b><span>Plane offsets, halftone dots and line weights live inside the SVG; only the rendered size is a layout decision.</span></li>
+            <li><b>Motion</b><span>Duration and easing are reserved for Deliverable F and will enter the same token file as <code class="mono">--motion-*</code>.</span></li>
+            <li><b>Breakpoint overrides</b><span>Mobile and tablet values listed in the tables above are documented here and expressed as <code class="mono">min-width</code> queries in implementation, not as extra token names.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="control-note">Mobile sizes and the per-breakpoint overrides are documented in the tables above; the token block is the desktop base. Implementation will keep these values in one stylesheet, with <code class="mono">DESIGN-SYSTEM.md</code> as the human-readable mirror.</p>
+    </div>
+  </section>
+
+  <!-- ================= 08 REVIEW ================= -->
+  <section class="review" id="review">
+    <div class="wrap review-grid">
+      <div>
+        <p class="label">Deliverable B / Review checkpoint</p>
+        <h2>What needs your <em>view.</em></h2>
+        <p class="copy">Seven decisions close the foundations. Nothing is locked until you review this sheet. Deliverable C — the full responsive landing page — comes next, using only these tokens.</p>
+        <p class="gate-note"><b>Gate status:</b> Phase 1 remains open · not approved<br>Deliverable A: reviewed as a direction, still open<br>Approval phrase required at phase exit:<br><b>UI APPROVED — PROCEED TO PHASE 2</b></p>
+      </div>
+      <div>
+        <ul class="decisions">
+          <li><span class="n">01</span><div><h3>Neutral ramp &amp; semantic aliases</h3><p>Fourteen steps from #000000 to #FFFFFF, with dark default and a complete light theme.</p></div><span class="chip">Awaiting review</span></li>
+          <li><span class="n">02</span><div><h3>Contrast rules</h3><p>AA targets, interactive borders at #808080 / #5A5A5A, disabled text exempt but always labelled.</p></div><span class="chip">Awaiting review</span></li>
+          <li><span class="n">03</span><div><h3>Type scale &amp; measure</h3><p>Ten roles, desktop and mobile sizes, 680 px reading measure, one serif emphasis per view.</p></div><span class="chip">Awaiting review</span></li>
+          <li><span class="n">04</span><div><h3>Space, grid &amp; breakpoints</h3><p>4 px base, 12 columns, 1280 px container, 264 / 760 / 320 app shell, four structural breakpoints.</p></div><span class="chip">Awaiting review</span></li>
+          <li><span class="n">05</span><div><h3>Shape, border &amp; elevation</h3><p>Radius 0–16 plus full, border tokens, flat surfaces, shadow only for overlays, fixed z-index scale.</p></div><span class="chip">Awaiting review</span></li>
+          <li><span class="n">06</span><div><h3>Icons &amp; control metrics</h3><p>14 core icons on a 24 grid at 1.5 stroke, 16 / 20 / 24 sizes, 32 / 40 / 48 controls.</p></div><span class="chip">Awaiting review</span></li>
+          <li><span class="n">07</span><div><h3>Accessibility rules</h3><p>Contrast, focus, targets, keyboard, zoom, reduced motion, semantics, errors and grayscale meaning.</p></div><span class="chip">Awaiting review</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="label">OpenHarness · Phase 1 — UI/UX design · Deliverable B — Design foundations</p>
+    <p class="label">Review draft · 20 December 2026 · Not approved</p>
+  </div>
+</footer>
+</body>
+</html>

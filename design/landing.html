@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenHarness — From Answers to Understanding</title>
+<meta name="description" content="OpenHarness is an open learning environment to explore, reason, and build real understanding. Phase 1 landing page design prototype.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --bg-deep: #050505;
+    --surface: #0b0b0b;
+    --raised: #111111;
+    --hair: #1b1b1b;
+    --line: #222222;
+    --line-2: #3a3a3a;
+    --text: #ffffff;
+    --text-2: #c8c8c8;
+    --text-3: #a3a3a3;
+    --meta: #808080;
+    --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --header-h: 72px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html.menu-locked, html.menu-locked body { overflow: hidden; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  ::selection { background: var(--text); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 2px; }
+  .mono { font-family: var(--mono); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  #main [id] { scroll-margin-top: calc(var(--header-h) + 24px); }
+  .skip-link {
+    position: fixed; top: 12px; left: 12px; z-index: 100;
+    transform: translateY(-200%);
+    background: var(--text); color: var(--bg);
+    padding: 12px 18px; border-radius: 6px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: transform .15s ease;
+  }
+  .skip-link:focus { transform: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(8, 8, 8, .94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hair);
+  }
+  .site-header .wrap { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .lockup {
+    --mark: 26px;
+    display: inline-flex; align-items: center;
+    color: var(--text); text-decoration: none; flex: none;
+  }
+  .lockup img { width: var(--mark); height: var(--mark); flex: none; }
+  .lockup span {
+    margin-left: calc(var(--mark) / 3);
+    font-size: 20px; font-weight: 600; letter-spacing: -0.032em; line-height: 1;
+    white-space: nowrap;
+  }
+  .nav-desktop { display: flex; align-items: center; gap: 36px; }
+  .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a {
+    display: inline-block; padding: 8px 0;
+    font-size: 14px; font-weight: 500; letter-spacing: -0.005em;
+    color: var(--text-2); text-decoration: none;
+    transition: color .16s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .cta-bracket {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 40px; padding: 0 13px;
+    border: 1px solid #4d4d4d; border-radius: 6px;
+    font-size: 14px; font-weight: 500; letter-spacing: -0.005em;
+    color: var(--text); text-decoration: none; white-space: nowrap;
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .cta-bracket .br { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--meta); transition: color .16s ease; }
+  .cta-bracket svg { width: 14px; height: 14px; flex: none; }
+  .cta-bracket:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .cta-bracket:hover .br { color: #5a5a5a; }
+  .menu-btn {
+    display: none; width: 44px; height: 44px; flex: none;
+    align-items: center; justify-content: center;
+    background: transparent; border: 1px solid var(--line-2); border-radius: 6px;
+    cursor: pointer; transition: border-color .16s ease, background-color .16s ease;
+  }
+  .menu-btn svg { width: 20px; height: 20px; }
+  .menu-btn:hover { border-color: var(--meta); background: var(--raised); }
+
+  /* Mobile navigation dialog */
+  .mobile-dialog {
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0;
+    background: var(--bg); color: var(--text);
+  }
+  .mobile-dialog::backdrop { background: #000; }
+  .mobile-dialog[open] { display: flex; flex-direction: column; }
+  .md-head {
+    height: 64px; flex: none; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--hair);
+  }
+  .md-close {
+    width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid var(--line-2); border-radius: 6px; cursor: pointer;
+  }
+  .md-close svg { width: 20px; height: 20px; }
+  .md-links { list-style: none; margin: 0; padding: 12px 20px 0; }
+  .md-links a {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 0; border-bottom: 1px solid var(--hair);
+    font-size: 26px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.15;
+    text-decoration: none; color: var(--text);
+  }
+  .md-links a span { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .08em; color: var(--meta); }
+  .md-cta { margin-top: auto; padding: 20px; }
+  .md-cta .btn { width: 100%; }
+  .md-note { margin: 0 20px 24px; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 48px; padding: 0 22px;
+    border: 1px solid transparent; border-radius: 6px;
+    font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: -0.005em;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .btn-primary { background: var(--text); color: var(--bg); }
+  .btn-primary:hover { background: #e0e0e0; }
+  .btn-primary:active { background: #c8c8c8; }
+  .link-quiet {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 48px; padding: 4px 2px;
+    font-size: 15px; font-weight: 500; color: var(--text); text-decoration: none;
+    text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px;
+    text-decoration-color: #808080;
+    transition: text-decoration-color .16s ease;
+  }
+  .link-quiet:hover { text-decoration-color: var(--text); }
+
+  /* ---------- Shared editorial type ---------- */
+  .eyebrow {
+    margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--meta);
+  }
+  .flag {
+    display: inline-flex; align-items: center; flex: none;
+    font-family: var(--mono); font-size: 10px; font-weight: 400; line-height: 1.4;
+    letter-spacing: .09em; text-transform: uppercase; color: var(--text-3);
+    border: 1px solid var(--line-2); border-radius: 4px; padding: 5px 9px; white-space: nowrap;
+  }
+  .display-l {
+    margin: 0; font-size: clamp(34px, 4.35vw, 56px); font-weight: 500;
+    line-height: 1.05; letter-spacing: -0.035em; color: var(--text); max-width: 24ch;
+  }
+  .display-l em {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.1em; line-height: .95; letter-spacing: -0.012em;
+  }
+  .section { padding: 112px 0; border-top: 1px solid var(--hair); }
+  .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 38px; }
+  .split-head {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 24px 64px; align-items: end; margin-bottom: 44px;
+  }
+  .sec-lede { margin: 0; font-size: 16px; line-height: 1.62; color: var(--text-2); max-width: 44ch; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 84px 0 104px; }
+  .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: center; }
+  .hero-copy { grid-column: 1 / span 7; }
+  .hero-art { grid-column: 8 / span 5; display: flex; justify-content: center; }
+  .hero-art img { width: 100%; max-width: 520px; height: auto; }
+  .eyebrow-row {
+    display: flex; align-items: center; gap: 14px; margin: 0 0 34px;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); white-space: nowrap;
+  }
+  .eyebrow-row .sep { color: #5a5a5a; font-weight: 400; }
+  .eyebrow-row .rule { display: block; width: 56px; height: 1px; background: var(--meta); margin-left: 4px; }
+  .hero h1 { margin: 0; font-weight: 500; }
+  .h1-sans { display: block; font-size: clamp(44px, 5.6vw, 84px); line-height: .98; letter-spacing: -0.045em; }
+  .hero h1 em {
+    display: inline; font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(50px, 6.6vw, 98px); line-height: .86; letter-spacing: -0.018em;
+  }
+  .hero-lede { margin: 34px 0 0; max-width: 560px; font-size: 18px; line-height: 1.62; color: var(--text-2); }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 30px; margin-top: 36px; }
+
+  /* ---------- Product ---------- */
+  .product-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px 64px; align-items: start; margin-top: 48px;
+  }
+  .product-lead { margin: 0; font-size: 20px; line-height: 1.5; font-weight: 500; letter-spacing: -0.012em; color: var(--text); max-width: 24em; }
+  .product-copy { display: grid; gap: 16px; max-width: 52ch; }
+  .product-copy p { margin: 0; font-size: 16px; line-height: 1.62; color: var(--text-2); }
+
+  /* ---------- Workflow (reserved structure) ---------- */
+  .steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .step { padding: 26px 24px 0 0; min-width: 0; }
+  .step + .step { border-left: 1px solid var(--hair); padding-left: 24px; }
+  .step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 34px; }
+  .step-num { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--meta); }
+  .step-kicker { margin: 0 0 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--meta); }
+  .step-title { margin: 0 0 10px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: -0.005em; color: var(--text-2); }
+  .step-copy { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text-3); max-width: 34ch; }
+
+  /* ---------- Capabilities (reserved rows) ---------- */
+  .cap-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .cap {
+    display: grid; grid-template-columns: 56px minmax(0, .9fr) minmax(0, 1.1fr) auto;
+    gap: 24px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); min-width: 0;
+  }
+  .cap-num { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--meta); padding-top: 9px; }
+  .cap-kicker { margin: 0 0 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--meta); }
+  .cap-title { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 34px; line-height: 1.05; color: var(--text-2); }
+  .cap-desc { margin: 0; padding-top: 4px; font-size: 14.5px; line-height: 1.62; color: var(--text-3); max-width: 48ch; }
+  .cap .flag { margin-top: 2px; }
+  .display-l em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.1em; line-height: .9; letter-spacing: -0.012em; }
+
+  /* ---------- Workspace preview ---------- */
+  .preview-figure { margin: 0; }
+  .preview-frame {
+    border: 1px solid var(--line); border-radius: 12px; background: #0a0a0a; overflow: hidden;
+    box-shadow: 0 40px 90px -50px rgba(0,0,0,.9);
+  }
+  .browser-bar {
+    display: flex; align-items: center; gap: 14px; height: 44px; padding: 0 18px;
+    border-bottom: 1px solid var(--line); background: var(--surface);
+  }
+  .browser-dots { display: flex; gap: 6px; }
+  .browser-dots i { width: 9px; height: 9px; border-radius: 50%; background: #262626; border: 1px solid #3a3a3a; }
+  .browser-url {
+    margin: 0 auto; height: 26px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; color: var(--text-3); white-space: nowrap;
+  }
+  .browser-url i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
+  .browser-url span { color: var(--meta); }
+  .browser-tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--meta); white-space: nowrap; }
+  .app { display: grid; grid-template-columns: 228px minmax(0, 1fr); min-height: 566px; background: #090909; }
+  .app-side { border-right: 1px solid var(--hair); padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 2px; background: #0a0a0a; min-width: 0; }
+  .app-brand { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 16px; }
+  .app-brand .lockup { --mark: 20px; }
+  .app-brand .lockup span { font-size: 15px; letter-spacing: -.03em; }
+  .app-side-icon { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 5px; color: var(--text-3); }
+  .app-side-icon svg { width: 13px; height: 13px; }
+  .app-new { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; margin-bottom: 10px; background: var(--text); color: var(--bg); border-radius: 6px; font-size: 13px; font-weight: 600; }
+  .app-new svg { width: 14px; height: 14px; }
+  .app-group { margin: 10px 4px 6px; font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--meta); }
+  .app-chat { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 9px; border-radius: 6px; font-size: 12.5px; color: var(--text-3); border: 1px solid transparent; }
+  .app-chat span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .app-chat svg { width: 13px; height: 13px; flex: none; }
+  .app-chat.is-active { background: #161616; color: var(--text); border-color: var(--line); }
+  .app-side-foot { margin-top: auto; padding: 14px 6px 2px; border-top: 1px solid var(--hair); display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); }
+  .app-side-foot svg { width: 15px; height: 15px; }
+  .app-main { display: flex; flex-direction: column; padding: 16px 36px 26px; min-width: 0; }
+  .app-top { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+  .app-top .tool { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-2); border-radius: 6px; color: var(--text-2); }
+  .app-top .tool svg { width: 15px; height: 15px; }
+  .app-avatar { width: 32px; height: 32px; margin-left: 4px; border-radius: 50%; background: #262626; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--text-2); }
+  .app-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 0 26px; }
+  .app-center img { width: 186px; height: auto; margin-bottom: 8px; }
+  .app-center h3 { margin: 0; font-size: 25px; font-weight: 500; letter-spacing: -.032em; line-height: 1.15; color: var(--text); }
+  .app-center p { margin: 9px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: .01em; color: var(--text-3); }
+  .app-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+  .app-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border: 1px solid var(--line-2); border-radius: 6px; font-size: 11.5px; font-weight: 500; color: var(--text-2); white-space: nowrap; }
+  .app-chip svg { width: 13px; height: 13px; }
+  .app-composer { border: 1px solid #4d4d4d; border-radius: 10px; background: #0c0c0c; padding: 13px 12px 10px 14px; display: flex; flex-direction: column; gap: 18px; }
+  .app-composer .ph { font-size: 12.5px; color: var(--text-3); }
+  .app-comp-row { display: flex; align-items: center; justify-content: space-between; }
+  .app-comp-row .left { display: flex; gap: 6px; }
+  .app-mini { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-2); border-radius: 5px; color: var(--text-3); }
+  .app-mini svg { width: 13px; height: 13px; }
+  .app-send { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: var(--text); color: var(--bg); border-radius: 6px; }
+  .app-send svg { width: 14px; height: 14px; }
+  .preview-note {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px;
+    font-family: var(--mono); font-size: 10.5px; line-height: 1.6; letter-spacing: .04em; color: var(--meta);
+  }
+  .preview-note span:last-child { color: var(--text-3); }
+
+  /* ---------- Open source ---------- */
+  .oss-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 24px 72px; align-items: start; margin-top: 48px; }
+  .oss-copy { display: grid; gap: 18px; max-width: 54ch; }
+  .oss-copy .say { margin: 0 0 6px; font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.12; color: var(--text); max-width: 21ch; }
+  .oss-copy p:not(.say) { margin: 0; font-size: 16px; line-height: 1.65; color: var(--text-2); }
+  .scope-card { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; min-width: 0; }
+  .scope-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--meta); }
+  .scope-head b { font-weight: 500; color: var(--text-2); }
+  .scope-list { list-style: none; margin: 0; padding: 0; }
+  .scope-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 20px; border-bottom: 1px solid var(--hair); font-size: 14px; color: var(--text-2); }
+  .scope-list li:last-child { border-bottom: 0; }
+  .scope-list li span:last-child { font-family: var(--mono); font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--meta); white-space: nowrap; }
+  .scope-note { margin: 0; padding: 16px 20px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--meta); }
+
+  /* ---------- Closing CTA ---------- */
+  .cta-section { border-top: 1px solid var(--hair); padding: 128px 0 124px; text-align: center; }
+  .cta-section .eyebrow { display: inline-flex; align-items: center; gap: 12px; }
+  .cta-section .eyebrow::before, .cta-section .eyebrow::after { content: ""; display: block; width: 28px; height: 1px; background: #5a5a5a; }
+  .cta-section .display-l { margin: 24px auto 0; max-width: 16ch; font-size: clamp(38px, 4.8vw, 64px); }
+  .cta-section .display-l em { display: block; font-size: 1.16em; line-height: .9; margin-top: .02em; }
+  .cta-lede { margin: 26px auto 0; max-width: 46ch; font-size: 16px; line-height: 1.62; color: var(--text-2); }
+  .cta-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px 28px; margin-top: 34px; }
+  .cta-fine { margin: 34px 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
+
+  /* ---------- Footer ---------- */
+  .site-footer { border-top: 1px solid var(--line); padding: 56px 0 34px; background: var(--bg-deep); }
+  .foot-top { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, .75fr)); gap: 32px 40px; padding-bottom: 44px; border-bottom: 1px solid var(--hair); }
+  .foot-brand p { margin: 16px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--meta); max-width: 34ch; }
+  .foot-col h4 { margin: 2px 0 14px; font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--meta); }
+  .foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .foot-col a { font-size: 14px; color: var(--text-2); text-decoration: none; transition: color .16s ease; }
+  .foot-col a:hover { color: var(--text); }
+  .foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px 24px; flex-wrap: wrap; padding-top: 24px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; color: var(--meta); }
+  .foot-bottom span:last-child { color: var(--text-3); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    .wrap { padding: 0 32px; }
+    .nav-desktop { gap: 26px; }
+    .nav-links { gap: 26px; }
+    .hero { padding: 64px 0 88px; }
+    .section { padding: 96px 0; }
+    .split-head { gap: 24px 44px; }
+    .oss-grid { gap: 24px 48px; }
+  }
+  @media (max-width: 960px) {
+    .nav-desktop { display: none; }
+    .menu-btn { display: inline-flex; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .hero-copy, .hero-art { grid-column: 1 / -1; }
+    .hero-art { order: 2; }
+    .hero-art img { max-width: 440px; }
+    .hero-lede { max-width: 54ch; }
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 26px 0 28px; border-top: 1px solid var(--hair); }
+    .step:first-child { border-top: 0; }
+    .step + .step { border-left: 0; padding-left: 0; }
+    .step-top { margin-bottom: 20px; }
+    .step-copy { max-width: 52ch; }
+    .product-grid { grid-template-columns: 1fr; gap: 28px; }
+    .product-lead { max-width: 30em; }
+    .cap { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px 20px; }
+    .cap-desc { grid-column: 2 / span 2; padding-top: 0; max-width: 56ch; }
+    .cap .flag { grid-column: 3; grid-row: 1; justify-self: end; }
+    .app { grid-template-columns: 196px minmax(0, 1fr); min-height: 530px; }
+    .app-main { padding: 14px 22px 20px; }
+    .oss-grid { grid-template-columns: 1fr; gap: 34px; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 20px; }
+    .site-header .wrap { height: 64px; }
+    .hero { padding: 48px 0 64px; }
+    .hero-grid { gap: 36px; }
+    .hero-art img { max-width: 360px; }
+    .section { padding: 72px 0; }
+    .sec-top { margin-bottom: 26px; align-items: flex-start; flex-direction: column; gap: 10px; }
+    .split-head { grid-template-columns: 1fr; gap: 18px; align-items: start; margin-bottom: 32px; }
+    .sec-lede { font-size: 15px; }
+    .eyebrow-row { font-size: 11px; gap: 10px; margin-bottom: 26px; }
+    .eyebrow-row .rule { width: 32px; }
+    .hero-lede { margin-top: 26px; font-size: 16.5px; }
+    .hero-actions { margin-top: 28px; }
+    .product-grid, .oss-grid { margin-top: 34px; }
+    .display-l { font-size: clamp(32px, 8.2vw, 42px); }
+    .cap { grid-template-columns: 34px minmax(0, 1fr); gap: 10px 14px; padding: 24px 0; }
+    .cap-num { padding-top: 4px; }
+    .cap-desc { grid-column: 2; max-width: none; font-size: 14px; }
+    .cap .flag { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 4px; }
+    .cap-title { font-size: 30px; }
+    .step-title, .step-title { font-size: 32px; }
+    .browser-tag { display: none; }
+    .browser-url { margin: 0; }
+    .app { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .app-side { display: none; }
+    .app-main { padding: 12px 16px 18px; }
+    .app-center { padding: 22px 0; }
+    .app-center img { width: 150px; }
+    .app-center h3 { font-size: 21px; }
+    .app-center p { font-size: 10px; max-width: 44ch; }
+    .app-chips { gap: 6px; margin-top: 18px; }
+    .app-chip { height: 28px; padding: 0 9px; font-size: 10.5px; gap: 5px; }
+    .app-chip svg { width: 12px; height: 12px; }
+    .app-composer { gap: 14px; padding: 11px 10px 9px 12px; }
+    .preview-frame { border-radius: 10px; }
+    .cta-section { padding: 86px 0 80px; }
+    .foot-top { grid-template-columns: 1fr 1fr; gap: 28px 24px; padding-bottom: 32px; }
+    .foot-brand { grid-column: 1 / -1; }
+    .foot-bottom { font-size: 10px; }
+  }
+  @media (max-width: 420px) {
+    .hero-actions { gap: 10px 20px; }
+    .btn { height: 46px; padding: 0 18px; font-size: 14.5px; }
+    .foot-top { grid-template-columns: 1fr; }
+    .cta-fine { font-size: 9.5px; line-height: 1.7; }
+    .app-chip:nth-child(3) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="lockup" href="#top" aria-label="OpenHarness — home">
+      <img src="../assets/brand/openharness-symbol-inverse.svg" alt="" width="26" height="26">
+      <span>OpenHarness</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#product">Product</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#open-source">Open Source</a></li>
+        <li><a href="#docs">Docs</a></li>
+      </ul>
+      <a class="cta-bracket" href="#start"><span class="br" aria-hidden="true">[</span>Get Started<span class="br" aria-hidden="true">]</span></a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="mobileNav" aria-expanded="false" aria-label="Open navigation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<dialog class="mobile-dialog" id="mobileNav" aria-label="Site navigation">
+  <div class="md-head">
+    <a class="lockup" href="#top" aria-label="OpenHarness — home">
+      <img src="../assets/brand/openharness-symbol-inverse.svg" alt="" width="26" height="26">
+      <span>OpenHarness</span>
+    </a>
+    <button class="md-close" id="menuClose" type="button" aria-label="Close navigation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul class="md-links">
+    <li><a href="#product">Product <span>01</span></a></li>
+    <li><a href="#features">Features <span>02</span></a></li>
+    <li><a href="#open-source">Open Source <span>03</span></a></li>
+    <li><a href="#docs">Docs <span>04</span></a></li>
+  </ul>
+  <div class="md-cta">
+    <a class="btn btn-primary" href="#start">Get Started
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <p class="md-note">Phase 1 design draft · anchors only</p>
+</dialog>
+
+<main id="main">
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow-row"><span>AI</span><span class="sep">/</span><span>Learning</span><span class="sep">/</span><span>Reasoning</span><span class="rule" aria-hidden="true"></span></p>
+        <h1 id="hero-title">
+          <span class="h1-sans">From Answers</span>
+          <span class="h1-sans">to <em>Understanding.</em></span>
+        </h1>
+        <p class="hero-lede">An open learning environment for exploring ideas, reasoning through problems, and building understanding that stays with you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#start">Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="link-quiet" href="#product">Explore the approach
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="../assets/brand/landing-illustration.svg" width="720" height="720" alt="An open book with halftone pages giving rise to three layered planes — mathematics, connected nodes and text — and a line-drawn brain, framed by a dotted orbit.">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 01 Product ============ -->
+  <section class="section" id="product" aria-labelledby="product-title">
+    <div class="wrap">
+      <div class="sec-top">
+        <p class="eyebrow">01 — Product</p>
+        <span class="flag">Draft narrative</span>
+      </div>
+      <div class="split-head">
+        <h2 class="display-l" id="product-title">Beyond the <em>answer box.</em></h2>
+        <p class="sec-lede">Most tools stop at a response. OpenHarness is designed around what happens next — how a question becomes something you actually understand.</p>
+      </div>
+      <div class="product-grid">
+        <p class="product-lead">OpenHarness is an open learning environment for exploring ideas, reasoning through problems and building understanding that stays with you.</p>
+        <div class="product-copy">
+          <p>Instead of handing back a single answer and ending the conversation, the workspace is meant to hold the whole arc: the question, the working, and the concepts that connect.</p>
+          <p>This draft sets the editorial structure for that story. The specific approach will be written from verified LearnHarness behaviour after the Phase 2 reuse audit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 Workflow ============ -->
+  <section class="section" id="how-it-works" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <div class="sec-top">
+        <p class="eyebrow">02 — Core workflow</p>
+        <span class="flag">Structure only · steps pending verification</span>
+      </div>
+      <div class="split-head">
+        <h2 class="display-l" id="workflow-title">A considered <em>path</em> to understanding.</h2>
+        <p class="sec-lede">Three editorial slots reserve the rhythm of the workflow. Step names and copy are placeholders until the LearnHarness audit confirms what the product actually does.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-top"><span class="step-num">01</span><span class="flag">Placeholder</span></div>
+          <p class="step-kicker">Step one · Ask</p>
+          <h3 class="step-title">Bring the question.</h3>
+          <p class="step-copy">Start with a concept, a problem or a passage you want to work through. This slot holds the entry point.</p>
+        </li>
+        <li class="step">
+          <div class="step-top"><span class="step-num">02</span><span class="flag">Placeholder</span></div>
+          <p class="step-kicker">Step two · Work through</p>
+          <h3 class="step-title">Reason it out.</h3>
+          <p class="step-copy">Make the working visible and the reasoning legible, step by step, instead of skipping to the end.</p>
+        </li>
+        <li class="step">
+          <div class="step-top"><span class="step-num">03</span><span class="flag">Placeholder</span></div>
+          <p class="step-kicker">Step three · Consolidate</p>
+          <h3 class="step-title">Make it yours.</h3>
+          <p class="step-copy">Turn the exchange into understanding you can carry into the next question.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 03 Capabilities ============ -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-top">
+        <p class="eyebrow">03 — Core capabilities</p>
+        <span class="flag">Labels are placeholders</span>
+      </div>
+      <div class="split-head">
+        <h2 class="display-l" id="features-title">Built for the work <em>between</em> questions.</h2>
+        <p class="sec-lede">Up to four capability rows, each written as an editorial block rather than a card. Names and descriptions will be replaced with verified LearnHarness capabilities.</p>
+      </div>
+      <ol class="cap-list">
+        <li class="cap">
+          <span class="cap-num">01</span>
+          <div><p class="cap-kicker">Explain</p><h3 class="cap-title">Concepts, made clear.</h3></div>
+          <p class="cap-desc">A reserved row for how OpenHarness explains ideas — written to be replaced by the strongest verified explanation capability.</p>
+          <span class="flag">Placeholder</span>
+        </li>
+        <li class="cap">
+          <span class="cap-num">02</span>
+          <div><p class="cap-kicker">Work through</p><h3 class="cap-title">Problems, step by step.</h3></div>
+          <p class="cap-desc">A reserved row for guided problem-solving, where the reasoning matters as much as the result.</p>
+          <span class="flag">Placeholder</span>
+        </li>
+        <li class="cap">
+          <span class="cap-num">03</span>
+          <div><p class="cap-kicker">Practice</p><h3 class="cap-title">Learning by doing.</h3></div>
+          <p class="cap-desc">A reserved row for active practice and feedback, held open until the audit confirms whether and how it exists.</p>
+          <span class="flag">Placeholder</span>
+        </li>
+        <li class="cap">
+          <span class="cap-num">04</span>
+          <div><p class="cap-kicker">Return</p><h3 class="cap-title">Context that carries over.</h3></div>
+          <p class="cap-desc">A reserved row for continuity across sessions — what you explored last time should still be there when you come back.</p>
+          <span class="flag">Placeholder</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 04 Workspace preview ============ -->
+  <section class="section" id="workspace" aria-labelledby="workspace-title">
+    <div class="wrap">
+      <div class="sec-top">
+        <p class="eyebrow">04 — Workspace preview</p>
+        <span class="flag">Composed preview · not final app UI</span>
+      </div>
+      <div class="split-head">
+        <h2 class="display-l" id="workspace-title">A quiet place to <em>think.</em></h2>
+        <p class="sec-lede">One central workspace, a persistent history and nothing competing for attention. A static composition built from the approved new-chat direction; the full shell is specified in Deliverable D.</p>
+      </div>
+      <figure class="preview-figure">
+        <div class="preview-frame">
+          <div class="browser-bar" aria-hidden="true">
+            <span class="browser-dots"><i></i><i></i><i></i></span>
+            <span class="browser-url"><i></i>openharness<span>/app</span></span>
+            <span class="browser-tag">Preview</span>
+          </div>
+          <div class="app" role="img" aria-label="Composed preview of the OpenHarness new-chat workspace: a left sidebar with a New Chat button and sample session history, and a central workspace with the open-book illustration, the heading “How can I help you learn today?”, suggested starting actions and a composer.">
+            <div class="app-side">
+              <div class="app-brand">
+                <span class="lockup"><img src="../assets/brand/openharness-symbol-inverse.svg" alt="" width="20" height="20"><span>OpenHarness</span></span>
+                <span class="app-side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M9.5 5v14M15.5 10l-2 2 2 2"/></svg></span>
+              </div>
+              <span class="app-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New Chat</span>
+              <span class="app-group">Today</span>
+              <span class="app-chat is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 01-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1120 11.5z"/></svg><span>Explain cache memory</span></span>
+              <span class="app-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 01-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1120 11.5z"/></svg><span>AVL tree insertion</span></span>
+              <span class="app-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 01-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1120 11.5z"/></svg><span>CUDA vs OpenCL</span></span>
+              <span class="app-group">Yesterday</span>
+              <span class="app-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 01-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1120 11.5z"/></svg><span>Page replacement (LRU)</span></span>
+              <span class="app-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 01-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1120 11.5z"/></svg><span>Bloom filter in DBMS</span></span>
+              <span class="app-side-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</span>
+            </div>
+            <div class="app-main">
+              <div class="app-top">
+                <span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></span>
+                <span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 7.5 4.5 4 5v13c3.5-.5 6.5 0 8 1.5 1.5-1.5 4.5-2 8-1.5V5c-3.5-.5-6.5 0-8 1.5zM12 6.5v13"/></svg></span>
+                <span class="app-avatar">D</span>
+              </div>
+              <div class="app-center">
+                <img src="../assets/brand/app-empty-illustration.svg" alt="" width="320" height="240">
+                <h3>How can I help you learn today?</h3>
+                <p>Explore concepts, solve problems, and build understanding.</p>
+                <div class="app-chips">
+                  <span class="app-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 4l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg>Explain a concept</span>
+                  <span class="app-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>Debug code</span>
+                  <span class="app-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M10 4v5l-5 8.5A2 2 0 006.7 21h10.6a2 2 0 001.7-3.5L14 9V4M8.5 14h7"/></svg>Solve a problem</span>
+                  <span class="app-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 7.5 4.5 4 5v13c3.5-.5 6.5 0 8 1.5 1.5-1.5 4.5-2 8-1.5V5c-3.5-.5-6.5 0-8 1.5zM12 6.5v13"/></svg>Learn a topic</span>
+                </div>
+              </div>
+              <div class="app-composer">
+                <span class="ph">Ask anything…</span>
+                <div class="app-comp-row">
+                  <span class="left">
+                    <span class="app-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="app-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 8h9M18 8h1M5 16h2M11 16h8"/><circle cx="16" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></span>
+                  </span>
+                  <span class="app-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="preview-note">
+          <span>Composed from the approved new-chat direction · sample session titles are placeholder content.</span>
+          <span>Deliverable D covers the full shell, conversation and states.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 05 Open source ============ -->
+  <section class="section" id="open-source" aria-labelledby="oss-title">
+    <div class="wrap">
+      <div class="sec-top">
+        <p class="eyebrow">05 — Open &amp; extensible</p>
+        <span class="flag">Copy withheld pending audit</span>
+      </div>
+      <div class="split-head">
+        <h2 class="display-l" id="oss-title">Open by <em>design.</em></h2>
+        <p class="sec-lede">Open source and model choice are central to the proposal. This section holds their place without naming providers, licences or features that LearnHarness has not yet been shown to support.</p>
+      </div>
+      <div class="oss-grid">
+        <div class="oss-copy">
+          <p class="say">Use it in the open, and bring the model that fits the work.</p>
+          <p>OpenHarness is intended to be inspectable and adaptable — a learning workspace you can read, run and shape yourself.</p>
+          <p>The specific open-source licence, supported providers and local-model setup will be written here only once they are verified in the existing LearnHarness codebase. Until then, this is deliberately an honest placeholder.</p>
+          <div><a class="link-quiet" href="#docs">Scope and documentation status
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a></div>
+        </div>
+        <div class="scope-card" id="docs">
+          <div class="scope-head"><b>Open-source scope</b><span>Reserved · to confirm</span></div>
+          <ul class="scope-list">
+            <li><span>Source licence</span><span>Awaiting audit</span></li>
+            <li><span>Model providers</span><span>Awaiting audit</span></li>
+            <li><span>Local model support</span><span>Awaiting audit</span></li>
+            <li><span>Documentation</span><span>Awaiting audit</span></li>
+            <li><span>Setup &amp; contributing</span><span>Awaiting audit</span></li>
+          </ul>
+          <p class="scope-note">Rows are filled from the Phase 2 LearnHarness reuse map. Nothing in this card is a product claim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 Closing CTA ============ -->
+  <section class="cta-section" id="start" aria-labelledby="cta-title">
+    <div class="wrap">
+      <p class="eyebrow">06 — Begin</p>
+      <h2 class="display-l" id="cta-title">Start from a <em>question.</em></h2>
+      <p class="cta-lede">A better answer is only the beginning. OpenHarness is being built to help you take the next step — toward understanding.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="#top">Get Started
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="link-quiet" href="#docs">Read the docs
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <p class="cta-fine">Phase 1 design draft · actions are placeholder anchors until the reuse map is approved</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="lockup" href="#top" aria-label="OpenHarness — back to top">
+          <img src="../assets/brand/openharness-symbol-inverse.svg" alt="" width="26" height="26">
+          <span>OpenHarness</span>
+        </a>
+        <p>An open learning environment for exploring ideas, reasoning through problems and building understanding.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#product">Overview</a></li>
+          <li><a href="#how-it-works">Workflow</a></li>
+          <li><a href="#features">Capabilities</a></li>
+          <li><a href="#workspace">Workspace</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Open source</h4>
+        <ul>
+          <li><a href="#open-source">Approach</a></li>
+          <li><a href="#docs">Scope</a></li>
+          <li><a href="#docs">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Phase 1 review</h4>
+        <ul>
+          <li><a href="brand.html">Brand sheet</a></li>
+          <li><a href="foundations.html">Foundations</a></li>
+          <li><a href="landing.html">Landing page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 OpenHarness · Phase 1 design draft</span>
+      <span>Placeholder links pending the LearnHarness reuse map</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menu = document.getElementById('mobileNav');
+  const openBtn = document.getElementById('menuBtn');
+  const closeBtn = document.getElementById('menuClose');
+  const openMenu = () => { menu.showModal(); document.documentElement.classList.add('menu-locked'); openBtn.setAttribute('aria-expanded', 'true'); };
+  const closeMenu = () => { if (menu.open) menu.close(); };
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  menu.addEventListener('close', () => {
+    document.documentElement.classList.remove('menu-locked');
+    openBtn.setAttribute('aria-expanded', 'false');
+    openBtn.focus();
+  });
+</script>
+</body>
+</html>

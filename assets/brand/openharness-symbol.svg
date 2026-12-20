@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-labelledby="oh-symbol-title">
+  <title id="oh-symbol-title">OpenHarness symbol</title>
+  <!-- Three equal 16-unit modules stepping diagonally, corner to corner. 48-unit construction grid. -->
+  <path fill="#000000" d="M0 32h16v16H0zM16 16h16v16H16zM32 0h16v16H32z"/>
+</svg>

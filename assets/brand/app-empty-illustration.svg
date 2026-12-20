@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" fill="none" role="img" aria-labelledby="oh-app-illus-title oh-app-illus-desc">
+  <title id="oh-app-illus-title">Reasoning and code layered above a base plane</title>
+  <desc id="oh-app-illus-desc">A quiet companion illustration for the empty workspace: two stacked glass planes, one with a small line-drawn brain and one with a code bracket mark, above a halftone diamond base.</desc>
+
+  <defs>
+    <pattern id="oh-app-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1.3" cy="1.3" r="0.9" fill="#FFFFFF"/>
+    </pattern>
+    <pattern id="oh-app-dots-dense" width="3.8" height="3.8" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.88" fill="#FFFFFF"/>
+    </pattern>
+  </defs>
+
+  <!-- Base plate -->
+  <path d="M46 160 L170 200 L290 160 L166 120 Z" fill="#FFFFFF" fill-opacity="0.08"/>
+  <path d="M46 160 L170 200 L290 160 L166 120 Z" fill="url(#oh-app-dots-dense)" opacity="0.8"/>
+  <path d="M46 160 L170 200 L290 160 L166 120 Z" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Upper plane: brain -->
+  <path d="M78 84 L190 44 L190 100 L78 140 Z" fill="#FFFFFF" fill-opacity="0.05"/>
+  <path d="M78 84 L190 44 L190 100 L78 140 Z" fill="url(#oh-app-dots)" opacity="0.55"/>
+  <path d="M78 84 L190 44 L190 100 L78 140 Z" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+  <g transform="translate(134 90) scale(0.4) rotate(-6)" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-70 2 C-74 -22 -60 -42 -36 -48 C-22 -58 6 -60 22 -52 C40 -52 58 -42 66 -26 C76 -12 76 8 68 22 C62 34 50 42 36 42 C28 48 18 50 10 48 C4 54 -10 56 -20 50 C-36 52 -52 44 -58 32 C-70 26 -74 14 -70 2 Z"/>
+    <path d="M-28 -50 C-32 -34 -16 -26 -24 -12 C-30 -2 -16 8 -22 44"/>
+    <path d="M22 -52 C16 -38 34 -32 26 -16 C20 -6 34 4 26 40"/>
+    <path d="M-66 -4 C-50 -10 -44 4 -50 16 C-54 24 -44 32 -38 30"/>
+    <path d="M64 6 C50 2 48 18 54 26"/>
+    <path d="M-8 -12 C0 -6 -2 6 -10 10"/>
+    <path d="M2 -36 C10 -30 8 -18 4 -12"/>
+    <path d="M42 -10 C48 -4 42 8 32 6"/>
+    <path d="M14 12 C20 16 18 26 10 26"/>
+  </g>
+
+  <!-- Front plane: code -->
+  <path d="M128 126 L252 82 L252 142 L128 186 Z" fill="#050505"/>
+  <path d="M128 126 L252 82 L252 142 L128 186 Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M128 126 L252 82 L252 142 L128 186 Z" fill="url(#oh-app-dots)" opacity="0.6"/>
+  <path d="M128 126 L252 82 L252 142 L128 186 Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(190 131) rotate(-18)">
+    <path d="M-24 16 L-40 0 L-24 -16"/>
+    <path d="M24 16 L40 0 L24 -16"/>
+    <path d="M7 22 L-7 -22"/>
+  </g>
+
+  <!-- Registration ticks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="square">
+    <path d="M54 72 L54 52 L74 52"/>
+    <path d="M266 188 L266 168 L246 168"/>
+  </g>
+</svg>

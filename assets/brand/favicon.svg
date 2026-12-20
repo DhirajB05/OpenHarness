@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="oh-favicon-title">
+  <title id="oh-favicon-title">OpenHarness</title>
+  <!-- 32px icon grid: 6-unit modules at 7,13,19 (perfectly aligned to the pixel grid). -->
+  <rect width="32" height="32" rx="6" fill="#000000"/>
+  <path fill="#FFFFFF" d="M7 19h6v6H7zM13 13h6v6h-6zM19 7h6v6h-6z"/>
+</svg>

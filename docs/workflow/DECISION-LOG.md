@@ -1,0 +1,30 @@
+# Decision Log
+
+| ID | Decision | Status | Notes |
+|---|---|---|---|
+| D-001 | Product name is OpenHarness | Confirmed | User selected the name |
+| D-002 | LearnHarness is the foundation | Confirmed | Adapt, reuse and customize rather than rebuild from scratch |
+| D-003 | Initial delivery is web-first | Confirmed | Do not require Electron for first delivery |
+| D-004 | Audience is broad/everyone | Working decision | Avoid unnecessary persona narrowing |
+| D-005 | UI is desktop-workspace oriented | Confirmed | Responsive layouts still required |
+| D-006 | Palette is black/white/grayscale only | Confirmed | No chromatic accents, coloured status treatments or gradients |
+| D-007 | Landing-page visual direction is editorial/minimal | Approved as reference | Does not mean the full page or breakpoints are final |
+| D-008 | New-chat direction is a dark/minimal workspace | Approved as reference | Does not mean the whole application is designed |
+| D-009 | Landing illustration should explain learning/reasoning/knowledge | Confirmed concept | Open book + cohesive learning/code/knowledge visual; not a mascot character |
+| D-010 | Local-first is the working direction | Provisional | Validate against LearnHarness architecture |
+| D-011 | Model access should accommodate official subscription-linked routes, BYOK and open-source/local models | Requirement to investigate | Verify provider capabilities and terms; do not promise unsupported routes |
+| D-012 | UI approval is required before Phase 2 | Confirmed workflow rule | Exact phrase in `PHASE-GATES.md` |
+| D-013 | pstack distribution | Working candidate | Portable OpenCode-compatible `painhardcore/pstack`; confirm current README before installation |
+| D-014 | Final mascot character | Not required | Current illustration is product artwork, not a character mascot |
+| D-015 | Type families | Pending | Proposed Manrope + Instrument Serif Italic + IBM Plex Mono; Deliverable A specimen compares Manrope (recommended) against Space Grotesk in `design/brand.html` |
+| D-016 | Pixel-step logo | Working direction; spec proposed | Deliverable A proposes 3 equal 16u modules on a 48u grid, 1-module gap/clear space, SVG symbol/favicon/app icon in `assets/brand/`; awaiting review |
+| D-017 | App screens beyond new chat | Pending | Active conversation and states must be designed in Phase 1 |
+| D-018 | Phase 1 design artefacts location | Working convention | Reviewable HTML specimens live in `design/`, review stills in `design/review/`, brand assets in `assets/brand/`; not application implementation |
+| D-019 | Landing page prototype structure | Draft for review | `design/landing.html`: dark default theme, single page with seven sections; Product / Features / Open Source / Docs are on-page anchors in the prototype (`#docs` is the open-source scope card); separate Docs route deferred to Phase 2 |
+| D-020 | Landing copy before the LearnHarness audit | Working rule | Narrative sections use neutral draft copy with on-page placeholder flags; open-source scope rows read "Awaiting audit"; no provider, licence or capability claims; the workspace preview is a composed static illustration, not final app UI |
+| D-021 | Main application prototype structure | Draft for review | `design/app.html`: desktop workspace with 272px sidebar collapsing to a 68px rail (≥1024px), off-canvas drawer with scrim, focus trap and inert workspace below 1024px; 60px topbar; 760px reading column; composer pinned below the conversation; context panel is a column at ≥1280px and an overlay below |
+| D-022 | App content, theme and provider rows before the audit | Working rule | Session titles, answers, "Model · Auto" label and provider rows are sample placeholders pending the LearnHarness audit; Settings → Models & providers shows Auto selected and Local endpoint / Connected provider as unavailable placeholders with no network, credentials or persistence; Attachments show an unavailable notice; dark default with a prototype-only light token set; optional context panel closed by default with "Awaiting audit" rows |
+| D-023 | Component sheet structure | Draft for review | `design/components.html`: nine sections — buttons, inputs/composer, selection/navigation, surfaces/overlays, feedback/status, conversation content, a 15-row state matrix, the seven core flows verbatim from `USER-FLOWS.md`, and responsive/accessibility rules; specimens are self-contained and share the B/E tokens rather than importing app code |
+| D-024 | Motion direction | Draft for review | `design/motion.html`: motion only for state change; state-change tweens ≤220ms (fast 120 / base 160 / slow 220 / exit 140 / instant 0); three easings (standard, exit, linear) and no springs or overshoot; rise 4/8/12px; loops only for honest progress (spinner 800ms, caret 1s, skeleton 1.4s); optional one-time 560ms landing hero; reduced motion ships as a `prefers-reduced-motion` media query with the same final state, not a separate UI; no animation library |
+| D-025 | Phase 1 approved; Phase 2 opened read-only | Confirmed 2026-12-20 | User stated approval of the full A–F package in chat and granted tool-install permission; exact gate phrase not sent verbatim. LearnHarness cloned read-only to `C:\Users\dhira\learnharness` (v0.9.2, AGPL-3.0-only). Verified stack: Next.js 16.4 App Router, React 19.2, Tailwind 4, Electron 44, TypeScript 5.6 — the milestone's Next.js requirement is met by the foundation, so no migration is proposed. No OpenHarness implementation change until the reuse map is reviewed |
+| D-026 | Tooling for the audit | Working decision | Graphify via `uv tool install graphifyy` (0.9.131) and the OpenCode skill install; the pre-existing npm `graphify-ts` needs bun and is unrelated — bun is not installed. REA CLI `rea@4.0.1` via `npx rea-agents`; `doctor` passes on Node 25.9.0; Ghidra/Hopper are absent and unnecessary for a TypeScript/Electron source tree. Semantic graph extraction of docs needs an LLM key, which is not configured, so the graph is code-only |

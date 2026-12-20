@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="oh-app-icon-title">
+  <title id="oh-app-icon-title">OpenHarness app icon</title>
+  <!-- 512px master: 96-unit modules, 112-unit padding, 112-unit corner radius. -->
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <path fill="#FFFFFF" d="M112 304h96v96h-96zM208 208h96v96h-96zM304 112h96v96h-96z"/>
+</svg>
