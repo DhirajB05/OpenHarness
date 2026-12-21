@@ -6,16 +6,16 @@ Build **OpenHarness** by adapting the existing **LearnHarness** project. Preserv
 
 ## Mandatory phase gate
 
-- Current active phase: **Phase 1 — Complete UI/UX design**.
-- Work only on Phase 1 UI/UX deliverables and isolated UI-only prototype changes.
-- Do not begin deep REA/Graphify investigation, architecture changes, provider/auth/persistence changes, feature integration or milestone implementation until the user explicitly approves the completed UI checkpoint.
-- Required approval phrase: **`UI APPROVED — PROCEED TO PHASE 2`**.
+- Current active phase: **Phase 4 — Foundation integration and baseline verification, checkpoint delivered**. Phases 1–3 are recorded in `docs/workflow/DECISION-LOG.md`.
+- **Phase 5 is locked.** Work only within the Phase 4 checkpoint review until the user explicitly accepts it; do not start screen implementation or Phase 5 feature work. Individual application page wireframes must be finalized and approved before any screen work.
+- Source integration already completed in Phase 4: LearnHarness is the single application base; Phase 4 permitted integration, provenance/licence hygiene, isolated demo seeding and baseline verification only.
 - Praise, silence, approval of one screenshot or a request to refine one detail is not approval to advance.
 - At every phase exit, present evidence and stop for the user's explicit decision.
+- Authoritative current status is in `docs/workflow/CURRENT-STATE.md`; if older phase text below conflicts with it, the current state and decision log govern.
 
-## Phase 1 scope
+## Phase 1 scope (historical reference)
 
-Phase 1 includes:
+Phase 1 included:
 
 1. Public landing page — complete page structure, hero, below-fold sections and navigation destinations.
 2. Brand system — pixel-step logo direction, wordmark, font families, type scale and usage.
@@ -26,7 +26,7 @@ Phase 1 includes:
 7. Interaction states — focus, hover, disabled, loading, empty, error and unavailable states.
 8. User flows and responsive layouts — desktop, tablet and mobile.
 
-Read these sources before Phase 1 work:
+Read these sources before UI design work:
 
 - `docs/design/UI-UX-BRIEF.md`
 - `DESIGN-SYSTEM.md`
@@ -38,7 +38,7 @@ Read these sources before Phase 1 work:
 - `docs/design/UI-UX-APPROVAL.md`
 - `assets/references/`
 
-You may inspect existing UI source read-only to understand reusable visual patterns, but do not perform the deep capability/architecture audit before Phase 1 approval.
+Treat existing UI source read-only for visual reference unless a later approved phase explicitly authorises edits.
 
 ## Design decisions already established
 

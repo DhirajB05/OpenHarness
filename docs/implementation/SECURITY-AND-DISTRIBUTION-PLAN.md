@@ -150,7 +150,7 @@
 
 | Stage | Required security/distribution work | Current status |
 |---|---|---|
-| **Phase 4 import** | Preserve AGPL LICENSE/NOTICE/provenance; record upstream commit; import manifest; no secrets/demo data in repo; CI secret scan | Not started |
+| **Phase 4 import** | Preserve AGPL LICENSE/NOTICE/provenance; record upstream commit; import manifest; no secrets/demo data in repo; CI secret scan | **Done (2026-12-20)** — see `docs/implementation/LEARNHARNESS-IMPORT-PROVENANCE.md` and `docs/implementation/PHASE-4-EVIDENCE.md`; legal review still open |
 | **Local milestone MVP (loopback)** | Seeded isolated demo; no real keys/accounts; loopback bind; plugins disabled/restricted; guard regression checks; known limitations visible; licence notices present | Planned |
 | **Private/class demo** | Same as local; if deployed on LAN/shared machine, add at minimum access control or keep single-operator VPN/tunnel-free; still not public | Decision needed |
 | **Public hosted demo** | Close **all** §2 blockers: auth/tenancy, sandboxing, file confinement, credential vault, AGPL sign-off, production hardening, Linux green security tests, pen-test | Blocked |

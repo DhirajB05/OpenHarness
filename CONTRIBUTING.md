@@ -1,5 +1,7 @@
 # Contributing to LearnHarness
 
+> **OpenHarness Phase 4 foundation note:** This guide is retained from LearnHarness for provenance. Upstream issue links, work board, Discord and email below are not OpenHarness contribution channels. OpenHarness contribution guidance will be adapted separately.
+
 Bug reports, focused fixes, documentation, reviews, and testing are welcome. LearnHarness is a maintainer-led project with a deliberate core learning experience.
 
 ## Project direction

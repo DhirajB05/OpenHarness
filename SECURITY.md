@@ -1,5 +1,7 @@
 # Security policy
 
+> **OpenHarness Phase 4 foundation note:** This file is retained from LearnHarness for provenance. Its upstream contacts and reporting links are not OpenHarness security channels. OpenHarness has no published security contact or disclosure process yet; security action items remain tracked in `docs/implementation/SECURITY-AND-DISTRIBUTION-PLAN.md`.
+
 LearnHarness stores API keys, sign-in tokens, chats, and learning records on your machine, and its agent reads files and fetches web content on your behalf. If you find a way to abuse any of that, please tell us privately so a fix can ship before the details are public.
 
 ## Reporting a vulnerability

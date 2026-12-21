@@ -4,18 +4,14 @@ This pack contains OpenCode project instructions, agents, commands, project-spec
 
 ## Current phase
 
-**Phase 1 — Complete UI/UX design.** The landing-page hero and new-chat screen are approved as visual references only. The entire landing page, active conversation, component states, responsive layouts and detailed design system are not yet approved.
-
-Do not start deep REA/Graphify inspection or implementation until the user explicitly approves Phase 1.
+**Phase 4 — Foundation integration and baseline verification (checkpoint delivered, awaiting user acceptance).** LearnHarness is now the single application base in this repository with full upstream history, AGPL licence/provenance records and an isolated seeded-demo harness. Phase 4 made no screen redesign or UI implementation. **Phase 5 is locked** until the user accepts this checkpoint and individually approves the application wireframes; complete UI/UX is not finalized.
 
 ## Start here
 
-1. Merge this pack into the actual LearnHarness/OpenHarness repository without blindly overwriting existing project instructions or README files.
-2. Read `AGENTS.md` and `docs/00-START-HERE.md`.
-3. Open the repository root in OpenCode.
-4. Run `/openharness-status`.
-5. Run `/openharness-next` to work only on the current UI/UX phase.
-6. Stop for the user's explicit approval before Phase 2.
+1. Read `AGENTS.md`, `docs/00-START-HERE.md`, `docs/workflow/CURRENT-STATE.md` and `docs/workflow/DECISION-LOG.md`.
+2. Review the Phase 4 evidence in `docs/implementation/PHASE-4-EVIDENCE.md` and provenance in `docs/implementation/LEARNHARNESS-IMPORT-PROVENANCE.md`.
+3. Review the Phase 3 plans for the approved scope and open gates.
+4. Do not begin Phase 5 until the user explicitly accepts the Phase 4 checkpoint and approves the relevant application wireframes.
 
 ## Design review artefacts
 
@@ -32,6 +28,9 @@ Phase 1 deliverables are reviewable HTML specimens under `design/`, with review 
 - `docs/design/USER-FLOWS.md` — key user journey outlines to validate.
 - `docs/product/CORE-FUNCTIONALITY-MAP.md` — full capability checklist to audit against LearnHarness; not a promise that every item exists.
 - `docs/workflow/PHASE-GATES.md` — mandatory phase sequence and approval rules.
+- `docs/implementation/LEARNHARNESS-IMPORT-PROVENANCE.md` — upstream commit, full-history merge, imported layout, modifications and AGPL attribution.
+- `docs/implementation/SEEDED-DEMO-PROFILE.md` — isolated demo-profile seed and reset instructions.
+- `docs/implementation/PHASE-4-EVIDENCE.md` — Phase 4 changes, verification results and open issues.
 - `docs/PACK-AUDIT.md` — coverage audited, validation summary and unresolved boundaries.
 - `docs/tooling/SKILL-INTEGRATION.md` — current source references and safe usage guidance for Taste Skill, Graphify, pstack, REA, React Bits, GSAP and 21st.dev.
 - `assets/references/` — approved visual reference images.
@@ -49,4 +48,4 @@ The supplied Tech Week Sprint PDF says the initial `PRODUCT-ASSUMPTIONS.md` must
 
 ## Pack boundaries
 
-This pack contains documentation and two visual reference images. It does not contain application source code, a LearnHarness clone or installed third-party skills. The agents must inspect the actual repository before proposing implementation changes.
+This repository now contains the imported LearnHarness application base under `AGPL-3.0-only`, alongside the OpenHarness planning/design documents, preserved brand assets and Phase 4 provenance/evidence. Public deployment remains blocked by the security and licence gates. `PRODUCT-ASSUMPTIONS.md` remains a blank student-authored scaffold.
