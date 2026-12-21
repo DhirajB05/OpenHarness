@@ -24,6 +24,8 @@ The initial 2026-12-20 chat acceptance of the A–F package (D-025) is **superse
 | B. Design foundations | `design/foundations.html`, `DESIGN-SYSTEM.md`, `design/review/foundations-*.png` | Draft artefact; tokens not finalized for app implementation |
 | C. Landing page | `design/landing.html`, `design/review/landing-*.png` | **Landing-page visual direction approved**; implementation still Phase 5 |
 | D. Main application | `design/app.html`, `design/review/app-*.png` | **Initial visual direction only**; individual application page wireframes pending approval |
+| New Chat / Home screen review | `design/preview/new-chat.html`, `design/preview/app-empty-illustration.svg`, `design/review/oh-newchat-*.png`, `docs/design/screens/NEW-CHAT.md` | **Approved by the user on 2026-12-21 (screen only)** — Revision 3 with 1.4x open-book companion, source product wording, dark composer and 288px sidebar; no application source changed. Approval does not cover other screens or Phase 5. |
+| Active Conversation screen review | `design/preview/active-conversation.html`, `design/review/oh-active-*.png`, `docs/design/screens/ACTIVE-CONVERSATION.md` | **Delivered for user review 2026-12-21 — pending approval**; isolated preview built on the approved New Chat shell; no application source changed |
 | E. Components & interaction states | `design/components.html`, `design/review/comp-*.png` | Draft artefact; not final application approval |
 | F. Motion direction | `design/motion.html`, `design/review/motion-*.png` | Draft artefact; not final application approval |
 
@@ -83,7 +85,9 @@ Checklist items remain unticked; complete application UI/UX is not approved.
 - 2026-12-20 (earlier): User gave initial chat approval of the A–F package; recorded then as approval by substance (D-025). **Corrected below.**
 - 2026-12-20 (correction, authoritative): User reviewed the Phase 3 report and approved Phase 4 while clarifying that the complete Phase 1 UI/UX is **not** approved. Only the landing-page visual direction is approved; the main chat interface is initial visual direction only; individual application page wireframes are pending approval; complete application UI/UX is not finalized; generic wireframe collages are rejected. Phase 4 is restricted to integration and baseline verification, with no screen redesign or UI implementation.
 - Phase 4 opened: 2026-12-20 for single-base integration and baseline verification only (D-030).
-- Phase 5 UI implementation: **Locked** until individual application wireframes are finalized and explicitly approved.
+- 2026-12-21: **New Chat / Home screen (Revision 3) approved by the user** — screen-only approval; Active Conversation design authorised next. All later screens and Phase 5 remain locked.
+- 2026-12-21: Active Conversation preview delivered for user review — **pending approval** (D-033). No application source changed.
+- Phase 5 UI implementation: **Locked** until individual application wireframes are finalized and explicitly approved (and the Phase 4 checkpoint accepted).
 
 ## Agent instruction
 

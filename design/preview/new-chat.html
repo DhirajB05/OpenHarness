@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenHarness — New Chat / Home screen design preview</title>
+<meta name="description" content="Isolated design-only preview of the OpenHarness new-chat workspace at /chat/new. Not application source.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --sidebar: #070707;
+    --surface: #0d0d0d;
+    --surface-2: #131313;
+    --hover: #151515;
+    --line: #1e1e1e;
+    --line-2: #2c2c2c;
+    --line-3: #3e3e3e;
+    --text: #f7f7f5;
+    --text-2: #bdbdbd;
+    --text-3: #929292;
+    --meta: #8a8a8a;
+    --composer: #121212;
+    --composer-line: #5e5e5e;
+    --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --sidebar-w: 288px;
+    --preview-h: 42px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  ::selection { background: #fff; color: #080808; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  svg.ic { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Preview control strip (design-only, never part of the app) ---------- */
+  .previewbar {
+    position: fixed; inset: 0 0 auto 0; z-index: 100;
+    height: var(--preview-h);
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 16px;
+    background: #0c0c0c; border-bottom: 1px solid var(--line-2);
+    font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--meta);
+    overflow-x: auto; white-space: nowrap;
+  }
+  .previewbar strong { font-weight: 500; color: var(--text-2); letter-spacing: .1em; }
+  .pv-group { display: inline-flex; align-items: center; gap: 4px; }
+  .pv-label { color: #666; text-transform: uppercase; letter-spacing: .1em; margin-right: 3px; }
+  .pv-btn {
+    height: 26px; padding: 0 9px; border: 1px solid #2b2b2b; border-radius: 4px;
+    background: transparent; color: #a9a9a9; font-family: var(--mono); font-size: 10px; letter-spacing: .02em;
+  }
+  .pv-btn:hover { border-color: #555; color: #fff; }
+  .pv-btn[aria-pressed="true"] { background: #f2f2ef; border-color: #f2f2ef; color: #080808; }
+  .pv-note { margin-left: auto; color: #666; }
+  body.clean .previewbar { display: none; }
+  body.clean .app { height: 100dvh; margin-top: 0; }
+
+  /* ---------- App frame ---------- */
+  .app {
+    position: relative;
+    display: flex;
+    height: calc(100dvh - var(--preview-h));
+    margin-top: var(--preview-h);
+    min-height: 0;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    position: relative; z-index: 30;
+    width: var(--sidebar-w); flex: 0 0 var(--sidebar-w);
+    display: flex; flex-direction: column; min-height: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
+    transition: margin-left .2s cubic-bezier(.2,0,0,1), transform .2s cubic-bezier(.2,0,0,1);
+  }
+  .side-head {
+    height: 68px; flex: none;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px 0 22px;
+  }
+  .lockup { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+  .lockup img { width: 22px; height: 22px; flex: none; }
+  .lockup span { font-size: 16.5px; font-weight: 600; letter-spacing: -.032em; line-height: 1; white-space: nowrap; }
+  .icon-btn {
+    width: 32px; height: 32px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid transparent; border-radius: 5px; color: var(--text-3);
+    transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+  }
+  .icon-btn:hover { background: var(--hover); color: var(--text); border-color: var(--line); }
+  .side-start { padding: 10px 16px 20px; display: grid; grid-template-columns: 1.08fr .92fr; gap: 8px; flex: none; }
+  .new-session {
+    height: 42px; padding: 0 10px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border-radius: 6px; font-size: 12.5px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap;
+    transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+  }
+  .new-session svg.ic { width: 14px; height: 14px; }
+  .new-session.primary { background: var(--text); color: #080808; border: 1px solid var(--text); }
+  .new-session.primary:hover { background: #dededb; border-color: #dededb; }
+  .new-session.secondary { background: transparent; color: var(--text-2); border: 1px solid var(--line-2); }
+  .new-session.secondary:hover { background: var(--surface-2); color: var(--text); border-color: var(--line-3); }
+
+  .side-section-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 0 20px 8px; flex: none;
+  }
+  .mono-label { font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); }
+  .side-search-row { display: flex; align-items: center; gap: 6px; padding: 0 16px 14px; flex: none; }
+  .search-box {
+    flex: 1; min-width: 0; height: 32px;
+    display: flex; align-items: center; gap: 8px; padding: 0 9px;
+    border: 1px solid var(--line); border-radius: 5px; background: #0b0b0b; color: var(--meta);
+    transition: border-color .14s ease, background-color .14s ease;
+  }
+  .search-box:focus-within { border-color: var(--line-3); background: #0e0e0e; color: var(--text-2); }
+  .search-box svg.ic { width: 14px; height: 14px; }
+  .search-box input {
+    width: 100%; min-width: 0; border: 0; outline: 0; background: transparent;
+    font-size: 12px; color: var(--text); line-height: 1;
+  }
+  .search-box input::placeholder { color: #8a8a8a; }
+  .folder-add { background: transparent; border-color: transparent; }
+  .kind-filter {
+    margin: 0 20px 12px; padding: 0;
+    display: flex; gap: 22px; flex: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .kind-filter button {
+    position: relative; height: 32px; padding: 0 0 9px;
+    border: 0; border-radius: 0; background: transparent;
+    font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    color: #8a8a8a; transition: color .14s ease;
+  }
+  .kind-filter button:hover { color: var(--text-2); }
+  .kind-filter button[aria-selected="true"] { color: var(--text); }
+  .kind-filter button[aria-selected="true"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--text);
+  }
+
+  .session-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 10px 14px; scrollbar-width: thin; scrollbar-color: #2a2a2a transparent; }
+  .folder-row, .session-row {
+    width: 100%; border: 0; background: transparent; text-align: left; color: inherit;
+  }
+  .folder-row {
+    display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px;
+    color: var(--text-3); border-radius: 5px;
+  }
+  .folder-row:hover { background: var(--hover); color: var(--text); }
+  .folder-row svg.ic { width: 13px; height: 13px; }
+  .folder-row .folder-chev { transition: transform .14s ease; color: #6e6e6e; }
+  .folder-row[aria-expanded="false"] .folder-chev { transform: rotate(-90deg); }
+  .folder-row .folder-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 500; letter-spacing: -.005em; }
+  .folder-row .folder-count { font-family: var(--mono); font-size: 9.5px; color: #8a8a8a; }
+  .folder-children { position: relative; margin-left: 11px; padding-left: 12px; border-left: 1px solid #1a1a1a; }
+  .session-row {
+    display: flex; align-items: flex-start; gap: 9px; width: 100%;
+    padding: 9px 10px; border-radius: 5px; transition: background-color .14s ease;
+  }
+  .session-row:hover { background: var(--hover); }
+  .session-row .session-main { min-width: 0; flex: 1; }
+  .session-row .session-title { display: block; font-size: 12.5px; font-weight: 500; line-height: 1.35; letter-spacing: -.008em; color: #d6d6d4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .session-row .session-meta { display: block; margin-top: 2px; font-family: var(--mono); font-size: 9.5px; line-height: 1.4; letter-spacing: .005em; color: #8a8a8a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .session-row .practice-mark { margin-top: 2px; color: #676767; }
+  .session-row .practice-mark svg.ic { width: 13px; height: 13px; }
+  .empty-list { padding: 16px 10px; font-size: 12px; color: #9a9a9a; }
+
+  .activity {
+    flex: none; border-top: 1px solid var(--line);
+    padding: 14px 20px; display: flex; align-items: center; gap: 7px;
+    font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; color: #8a8a8a;
+  }
+  .activity svg.ic { width: 13px; height: 13px; }
+  .side-foot { flex: none; padding: 0 10px 14px; }
+  .settings-entry {
+    width: 100%; height: 38px; padding: 0 12px;
+    display: flex; align-items: center; gap: 8px;
+    background: transparent; border: 0; border-radius: 5px; color: #8e8e8e;
+    font-size: 12px; font-weight: 500; text-align: left;
+    transition: background-color .14s ease, color .14s ease;
+  }
+  .settings-entry:hover { background: var(--hover); color: var(--text); }
+  .settings-entry svg.ic { width: 14px; height: 14px; }
+
+  /* Desktop sidebar collapse */
+  .app.sidebar-collapsed .sidebar { margin-left: calc(-1 * var(--sidebar-w)); }
+
+  /* ---------- Main workspace ---------- */
+  .workspace {
+    position: relative; min-width: 0; flex: 1;
+    display: flex; flex-direction: column;
+    background: var(--bg);
+  }
+  .floating-controls {
+    position: absolute; z-index: 15; top: 14px; left: 16px; right: 16px;
+    display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+  }
+  .floating-controls button, .floating-controls a { pointer-events: auto; }
+  .open-sidebar-btn {
+    display: none; width: 36px; height: 36px;
+    align-items: center; justify-content: center;
+    background: rgba(8,8,8,.85); border: 1px solid var(--line); border-radius: 6px; color: var(--text-2);
+    backdrop-filter: blur(8px);
+  }
+  .open-sidebar-btn:hover { border-color: var(--line-3); color: var(--text); }
+  .app.sidebar-collapsed .open-sidebar-btn { display: inline-flex; }
+
+  .mobile-top { display: none; }
+
+  .empty-state {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 48px 32px 22px; text-align: center;
+  }
+  .empty-art { width: clamp(210px, 19vw, 258px); height: auto; margin-bottom: 22px; opacity: .96; }
+  .empty-state h1 {
+    margin: 0; color: var(--text);
+    font-size: clamp(42px, 4.4vw, 58px); font-weight: 500; line-height: 1.02; letter-spacing: -.05em;
+    text-wrap: balance;
+  }
+  .empty-state h1 em {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.17em; line-height: .88; letter-spacing: -.012em;
+  }
+  .empty-state .lede {
+    margin: 16px auto 0; max-width: 38ch;
+    font-size: 15px; line-height: 1.56; color: var(--text-2); text-wrap: balance;
+  }
+
+  /* ---------- Composer dock ---------- */
+  .dock {
+    flex: none; width: 100%; max-width: 800px; margin: 0 auto;
+    padding: 0 32px 22px;
+  }
+  .actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .pick-btn, .clear-btn, .setup-cta {
+    height: 34px; border-radius: 6px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .02em;
+    transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+  }
+  .pick-btn { padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; }
+  .pick-btn.empty { border: 1px dashed #4d4d4d; background: rgba(8,8,8,.8); color: var(--text-2); }
+  .pick-btn.empty:hover { border-color: #777; color: var(--text); background: #101010; }
+  .pick-btn.has-count { border: 1px solid #5e5e5e; background: #151515; color: var(--text); }
+  .pick-btn svg.ic { width: 14px; height: 14px; color: #a0a0a0; }
+  .clear-btn { padding: 0 8px; border: 0; background: transparent; color: #8f8f8f; font-weight: 400; }
+  .clear-btn:hover { color: var(--text); }
+  .setup-cta { padding: 0 12px; border: 1px solid #626262; background: #131313; color: var(--text); }
+  .setup-cta:hover { border-color: #6a6a6a; background: #171717; }
+  .start-error { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: #e3e3e3; }
+
+  .composer-wrap { position: relative; }
+  .composer {
+    position: relative;
+    background: var(--composer); color: var(--text);
+    border: 1px solid var(--composer-line); border-radius: 10px;
+    padding: 4px 8px 8px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .34);
+    transition: border-color .14s ease, box-shadow .14s ease, background-color .14s ease;
+  }
+  .composer:hover { border-color: #7c7c7c; }
+  .composer:focus-within { border-color: #d8d8d5; box-shadow: 0 0 0 3px rgba(255, 255, 255, .09), 0 14px 36px rgba(0, 0, 0, .4); }
+  .composer[aria-busy="true"] { opacity: .65; }
+  .composer-input {
+    display: block; width: 100%; min-height: 58px; max-height: 184px; resize: none;
+    border: 0; outline: 0; background: transparent;
+    padding: 17px 10px 6px;
+    font-family: var(--sans); font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: -.005em;
+    color: var(--text); caret-color: #ffffff;
+  }
+  .composer-input::placeholder { color: #8a8a8a; opacity: 1; }
+  .composer-bar { display: flex; align-items: center; gap: 6px; padding: 0 3px; }
+  .composer-tool {
+    width: 36px; height: 36px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 6px; background: transparent; color: #b0b0b0;
+    transition: background-color .14s ease, color .14s ease;
+  }
+  .composer-tool:hover { background: #1f1f1f; color: #ffffff; }
+  .composer-tool[aria-pressed="true"] { background: #262626; color: #ffffff; }
+  .composer-spacer { flex: 1; }
+  .send-btn {
+    width: 38px; height: 38px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid #f7f7f5; border-radius: 7px; background: #f7f7f5; color: #0a0a0a;
+    transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+  }
+  .send-btn:hover:not(:disabled) { background: #dcdcd8; border-color: #dcdcd8; }
+  .send-btn:disabled { background: #232323; border-color: #3a3a3a; color: #7c7c7c; }
+  .send-btn svg.ic { width: 18px; height: 18px; }
+
+  .attach-popover {
+    position: absolute; z-index: 20; left: 4px; bottom: 46px;
+    width: min(310px, calc(100vw - 40px));
+    padding: 11px 13px; border: 1px solid #343434; border-radius: 7px;
+    background: #121212; color: var(--text-2);
+    font-size: 11.5px; line-height: 1.55;
+    box-shadow: 0 12px 32px rgba(0,0,0,.45);
+  }
+
+  .stats-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px 0; }
+  .dictate-btn {
+    height: 30px; padding: 0 9px;
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid #232323; border-radius: 5px; background: #0b0b0b; color: #8f8f8f;
+    font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .03em;
+    transition: border-color .14s ease, color .14s ease, background-color .14s ease;
+  }
+  .dictate-btn:hover { border-color: #484848; color: var(--text); background: #101010; }
+  .dictate-btn svg.ic { width: 13px; height: 13px; }
+  .model-controls { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .model-btn {
+    height: 30px; max-width: 230px; padding: 0 9px;
+    display: inline-flex; align-items: center; gap: 7px; min-width: 0;
+    border: 1px solid #232323; border-radius: 5px; background: transparent; color: #a8a8a8;
+    font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .005em;
+    transition: border-color .14s ease, color .14s ease, background-color .14s ease;
+  }
+  .model-btn:hover { border-color: #484848; color: var(--text); background: #0d0d0d; }
+  .model-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .model-btn .caret { width: 11px; height: 11px; color: #666; flex: none; }
+
+  .scrim { display: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1120px) {
+    .dock { padding-left: 26px; padding-right: 26px; }
+    .empty-state { padding-left: 26px; padding-right: 26px; }
+  }
+
+  @media (max-width: 1023px) {
+    .sidebar {
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 60;
+      width: min(312px, 86vw); flex-basis: auto;
+      transform: translateX(-104%);
+      box-shadow: 20px 0 50px rgba(0,0,0,.45);
+    }
+    .app.drawer-open .sidebar { transform: none; }
+    .app.sidebar-collapsed .sidebar { margin-left: 0; }
+    .app.drawer-open .scrim {
+      display: block; position: fixed; inset: 0; z-index: 55;
+      background: rgba(0,0,0,.62); border: 0; padding: 0;
+    }
+    .floating-controls { display: none; }
+    .mobile-top {
+      flex: none; height: 58px; padding: 0 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .mobile-top .icon-btn { background: #0c0c0c; border-color: var(--line); }
+    .mobile-lockup { display: inline-flex; align-items: center; gap: 8px; }
+    .mobile-lockup img { width: 19px; height: 19px; }
+    .mobile-lockup span { font-size: 14px; font-weight: 600; letter-spacing: -.03em; }
+    .mobile-top-spacer { width: 32px; flex: none; }
+    .empty-state { padding: 20px 26px 16px; }
+    .empty-art { width: clamp(196px, 26.5vw, 236px); margin-bottom: 18px; }
+    .empty-state h1 { font-size: clamp(38px, 5.4vw, 48px); }
+    .empty-state .lede { margin-top: 14px; font-size: 14.5px; max-width: 36ch; }
+    .dock { max-width: 736px; padding: 0 24px 18px; }
+  }
+
+  @media (max-width: 600px) {
+    .mobile-top { height: 54px; padding: 0 12px; }
+    .mobile-top .icon-btn { width: 36px; height: 36px; }
+    .mobile-top-spacer { width: 36px; }
+    .empty-state { padding: 8px 20px 10px; }
+    .empty-art { width: 194px; margin-bottom: 18px; }
+    .empty-state h1 { font-size: clamp(34px, 9.4vw, 40px); letter-spacing: -.048em; }
+    .empty-state .lede { margin-top: 13px; font-size: 13.5px; line-height: 1.56; max-width: 30ch; }
+    .dock { padding: 0 12px calc(12px + env(safe-area-inset-bottom)); }
+    .composer { border-radius: 9px; padding: 3px 6px 7px; }
+    .composer-input { min-height: 54px; padding: 14px 9px 4px; font-size: 16px; }
+    .composer-tool { width: 38px; height: 38px; }
+    .send-btn { width: 40px; height: 40px; }
+    .stats-row { gap: 8px; padding-top: 9px; }
+    .dictate-btn { padding: 0 8px; height: 32px; }
+    .dictate-btn .dictate-label { display: none; }
+    .dictate-btn { width: 34px; justify-content: center; padding: 0; }
+    .model-btn { height: 32px; padding: 0 8px; }
+    .model-btn.model-name { max-width: 152px; }
+    .model-controls { gap: 5px; }
+    .pick-btn, .setup-cta { height: 36px; }
+    .attach-popover { left: 0; bottom: 50px; }
+  }
+
+  @media (max-width: 370px) {
+    .empty-art { width: 174px; }
+    .model-btn.model-name { max-width: 126px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Design-only preview controls. Remove with ?clean=1 for screenshots. -->
+<div class="previewbar" role="region" aria-label="Design preview controls">
+  <strong>PREVIEW</strong>
+  <span>New Chat / Home · /chat/new · sessionless draft</span>
+  <span class="pv-group" role="group" aria-label="Session mode">
+    <span class="pv-label">mode</span>
+    <button type="button" class="pv-btn" data-pv-mode="teach" aria-pressed="true">Teaching</button>
+    <button type="button" class="pv-btn" data-pv-mode="practice" aria-pressed="false">Practice</button>
+  </span>
+  <span class="pv-group" role="group" aria-label="Model setup state">
+    <span class="pv-label">setup</span>
+    <button type="button" class="pv-btn" data-pv-setup="configured" aria-pressed="true">Configured</button>
+    <button type="button" class="pv-btn" data-pv-setup="models" aria-pressed="false">Set up models</button>
+    <button type="button" class="pv-btn" data-pv-setup="keys" aria-pressed="false">Add provider key</button>
+  </span>
+  <span class="pv-group" role="group" aria-label="Start error and starting state">
+    <span class="pv-label">send</span>
+    <button type="button" class="pv-btn" id="pvBusy" aria-pressed="false">Starting…</button>
+    <button type="button" class="pv-btn" id="pvError" aria-pressed="false">Start failed</button>
+  </span>
+  <span class="pv-note">Design preview only · no app source changed</span>
+</div>
+
+<div class="app" id="app" data-mode="teach" data-setup="configured">
+  <button type="button" class="scrim" id="scrim" tabindex="-1" aria-label="Close sessions"></button>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar" aria-label="Sessions and workspace">
+    <div class="side-head">
+      <a class="lockup" href="../landing.html" aria-label="Home" title="Home">
+        <img src="../../assets/brand/openharness-symbol-inverse.svg" width="22" height="22" alt="">
+        <span>OpenHarness</span>
+      </a>
+      <button type="button" class="icon-btn" id="closeSidebar" aria-label="Close sidebar" title="Close sidebar">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg>
+      </button>
+    </div>
+
+    <div class="side-start">
+      <button type="button" class="new-session primary" data-action="new-teach" aria-label="Teaching — create a new teaching session" title="Teaching">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Teaching</span>
+      </button>
+      <button type="button" class="new-session secondary" data-action="new-practice" aria-label="Practice — create a new practice session" title="Practice">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>
+        <span>Practice</span>
+      </button>
+    </div>
+
+    <div class="side-section-head">
+      <span class="mono-label">Sessions</span>
+      <button type="button" class="icon-btn folder-add" id="addFolder" aria-label="Add folder" title="Add folder">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V7Z"/><path d="M12 11v5M9.5 13.5h5"/></svg>
+      </button>
+    </div>
+
+    <div class="side-search-row">
+      <label class="search-box">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="sr-only">Search sessions</span>
+        <input id="sessionSearch" type="search" placeholder="Search sessions" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+
+    <div class="kind-filter" id="kindFilter" role="tablist" aria-label="Session type filter">
+      <button type="button" role="tab" aria-selected="false" data-kind="teach">Teaching</button>
+      <button type="button" role="tab" aria-selected="false" data-kind="practice">Practice</button>
+      <button type="button" role="tab" aria-selected="true" data-kind="all">All</button>
+    </div>
+
+    <nav class="session-list" id="sessionList" aria-label="Session history">
+      <div class="folder-group" data-folder="systems">
+        <button type="button" class="folder-row" aria-expanded="true" aria-label="Systems folder, 2 sessions">
+          <svg class="ic folder-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V7Z"/></svg>
+          <span class="folder-name">Systems</span>
+          <span class="folder-count">2</span>
+        </button>
+        <div class="folder-children">
+          <button type="button" class="session-row" data-kind="teach" data-title="Explain cache memory">
+            <span class="session-main">
+              <span class="session-title">Explain cache memory</span>
+              <span class="session-meta">2h ago</span>
+            </span>
+          </button>
+          <button type="button" class="session-row" data-kind="teach" data-title="CUDA vs OpenCL">
+            <span class="session-main">
+              <span class="session-title">CUDA vs OpenCL</span>
+              <span class="session-meta">Yesterday</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="session-row" data-kind="teach" data-title="AVL tree insertion">
+        <span class="session-main">
+          <span class="session-title">AVL tree insertion</span>
+          <span class="session-meta">Yesterday</span>
+        </span>
+      </button>
+      <button type="button" class="session-row" data-kind="practice" data-title="Practice — page replacement">
+        <span class="session-main">
+          <span class="session-title">Practice — page replacement</span>
+          <span class="session-meta">Problem waiting · 3h ago</span>
+        </span>
+        <span class="practice-mark" aria-label="Practice session">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>
+        </span>
+      </button>
+      <button type="button" class="session-row" data-kind="teach" data-title="Bloom filter in DBMS">
+        <span class="session-main">
+          <span class="session-title">Bloom filter in DBMS</span>
+          <span class="session-meta">3d ago</span>
+        </span>
+      </button>
+      <p class="empty-list" id="emptyList" hidden>No sessions match.</p>
+    </nav>
+
+    <section class="activity" aria-label="Background agents" title="Background agents — empty when nothing is running">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.2-6 4.1 12 2.2-6H21"/></svg>
+      <span>Background agents</span>
+    </section>
+
+    <div class="side-foot">
+      <button type="button" class="settings-entry" id="settingsEntry" title="Settings">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h6M14 18h6"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <main class="workspace" id="workspace">
+    <div class="floating-controls" aria-label="Workspace controls">
+      <button type="button" class="open-sidebar-btn" id="openSidebarDesktop" aria-label="Open sidebar" title="Open sidebar">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M12 9l3 3-3 3"/></svg>
+      </button>
+    </div>
+
+    <header class="mobile-top">
+      <button type="button" class="icon-btn" id="openSidebarMobile" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="mobile-lockup" href="../landing.html" aria-label="Home" title="Home">
+        <img src="../../assets/brand/openharness-symbol-inverse.svg" width="19" height="19" alt="">
+        <span>OpenHarness</span>
+      </a>
+      <span class="mobile-top-spacer" aria-hidden="true"></span>
+    </header>
+
+    <section class="empty-state" aria-labelledby="emptyTitle">
+      <img class="empty-art" src="app-empty-illustration.svg" width="258" height="177" alt="" aria-hidden="true">
+      <h1 id="emptyTitle">New <em>session</em></h1>
+      <p class="lede" id="emptyDesc">The teacher will open by probing what you already know.</p>
+    </section>
+
+    <div class="dock">
+      <div class="actions-row" id="actionsRow">
+        <span id="pickControl" hidden>
+          <button type="button" class="pick-btn empty" id="pickNodesBtn" aria-label="Pick nodes from your knowledge graph">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>
+            <span id="pickLabel">Pick nodes</span>
+          </button>
+          <button type="button" class="clear-btn" id="clearPicks" hidden>Clear</button>
+        </span>
+        <button type="button" class="setup-cta" id="setupCta" hidden>Set up your models</button>
+      </div>
+
+      <p class="start-error" id="startError" role="alert" hidden>Couldn’t open the session. Your message is still here. Try sending again.</p>
+
+      <div class="composer-wrap">
+        <div class="attach-popover" id="attachNotice" role="status" hidden>
+          Local file paths can only be attached in the desktop app. You can paste a full path instead.
+        </div>
+        <form class="composer" id="composer" aria-busy="false">
+          <label class="sr-only" for="promptInput">Message</label>
+          <textarea id="promptInput" class="composer-input" rows="1" placeholder="What do you want to learn?" autocomplete="off" spellcheck="false"></textarea>
+          <div class="composer-bar">
+            <button type="button" class="composer-tool" id="attachBtn" aria-label="Attach files" aria-haspopup="menu" aria-expanded="false" title="Attach files">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.5 11.5-8.4 8.4a5.2 5.2 0 0 1-7.35-7.35l8.85-8.85a3.5 3.5 0 0 1 4.95 4.95l-8.85 8.85a1.8 1.8 0 0 1-2.55-2.55l8.1-8.1"/></svg>
+            </button>
+            <span class="composer-spacer"></span>
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Send" disabled title="Send">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H5M9 11l-4 4 4 4"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="stats-row">
+        <button type="button" class="dictate-btn" id="dictateBtn" aria-label="Dictate" title="Dictate">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>
+          <span class="dictate-label">Dictate</span>
+        </button>
+        <div class="model-controls" aria-label="Model controls">
+          <button type="button" class="model-btn model-name" id="modelBtn" aria-label="Model selector: deepseek-v4.1-flash" aria-haspopup="menu" aria-expanded="false" title="Model selector">
+            <span id="modelLabelText">deepseek-v4.1-flash</span>
+            <svg class="ic caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <button type="button" class="model-btn" id="thinkingBtn" aria-label="Thinking level: medium" aria-haspopup="menu" aria-expanded="false" title="Thinking level">
+            <span id="thinkingLabelText">medium</span>
+            <svg class="ic caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Design-only prototype behaviour: mode/state preview, sidebar/drawer, search,
+  // filter, composer affordances. No application logic or persistence.
+  (() => {
+    const qs = new URLSearchParams(location.search);
+    const app = document.getElementById('app');
+    const sidebar = document.getElementById('sidebar');
+    const scrim = document.getElementById('scrim');
+    const openMobile = document.getElementById('openSidebarMobile');
+    const closeSidebar = document.getElementById('closeSidebar');
+    const openDesktop = document.getElementById('openSidebarDesktop');
+    const composer = document.getElementById('composer');
+    const promptInput = document.getElementById('promptInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const attachBtn = document.getElementById('attachBtn');
+    const attachNotice = document.getElementById('attachNotice');
+    const actionsRow = document.getElementById('actionsRow');
+    const pickControl = document.getElementById('pickControl');
+    const pickNodesBtn = document.getElementById('pickNodesBtn');
+    const pickLabel = document.getElementById('pickLabel');
+    const clearPicks = document.getElementById('clearPicks');
+    const setupCta = document.getElementById('setupCta');
+    const startError = document.getElementById('startError');
+    const emptyTitle = document.getElementById('emptyTitle');
+    const emptyDesc = document.getElementById('emptyDesc');
+    const kindFilter = document.getElementById('kindFilter');
+    const searchInput = document.getElementById('sessionSearch');
+    const emptyList = document.getElementById('emptyList');
+
+    let mode = qs.get('mode') === 'practice' ? 'practice' : 'teach';
+    let setup = ['configured', 'models', 'keys'].includes(qs.get('setup')) ? qs.get('setup') : 'configured';
+    let errorOn = qs.get('error') === '1';
+    let busyOn = qs.get('busy') === '1';
+    let picks = Number(qs.get('picks')) || 0;
+
+    function renderMode() {
+      app.dataset.mode = mode;
+      const isPractice = mode === 'practice';
+      emptyTitle.innerHTML = isPractice ? 'New <em>practice session</em>' : 'New <em>session</em>';
+      emptyDesc.textContent = isPractice
+        ? 'Pick nodes from your knowledge graph, describe what you want to practice, or bring your own problem.'
+        : 'The teacher will open by probing what you already know.';
+      promptInput.placeholder = isPractice ? 'What do you want to practice?' : 'What do you want to learn?';
+      pickControl.hidden = !isPractice;
+      document.querySelectorAll('[data-pv-mode]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.pvMode === mode));
+      });
+      renderPicks();
+    }
+
+    function renderPicks() {
+      const has = picks > 0;
+      pickNodesBtn.classList.toggle('empty', !has);
+      pickNodesBtn.classList.toggle('has-count', has);
+      pickLabel.textContent = has ? `${picks} ${picks === 1 ? 'node' : 'nodes'} selected` : 'Pick nodes';
+      pickNodesBtn.setAttribute('aria-label', has ? `${picks} ${picks === 1 ? 'node' : 'nodes'} selected — change node selection` : 'Pick nodes from your knowledge graph');
+      clearPicks.hidden = !has;
+    }
+
+    function renderSetup() {
+      app.dataset.setup = setup;
+      setupCta.hidden = setup === 'configured';
+      setupCta.textContent = setup === 'keys' ? 'Add a provider key' : 'Set up your models';
+      const hasModel = setup === 'configured';
+      document.getElementById('modelLabelText').textContent = hasModel ? 'deepseek-v4.1-flash' : '—';
+      document.getElementById('thinkingLabelText').textContent = hasModel ? 'medium' : '—';
+      document.getElementById('modelBtn').setAttribute('aria-label', hasModel ? 'Model selector: deepseek-v4.1-flash' : 'Model selector: no model selected');
+      document.getElementById('thinkingBtn').setAttribute('aria-label', hasModel ? 'Thinking level: medium' : 'Thinking level: not set');
+      document.querySelectorAll('[data-pv-setup]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.pvSetup === setup));
+      });
+    }
+
+    function renderError() {
+      startError.hidden = !errorOn;
+      document.getElementById('pvError').setAttribute('aria-pressed', String(errorOn));
+    }
+
+    function renderBusy() {
+      composer.setAttribute('aria-busy', String(busyOn));
+      promptInput.disabled = busyOn;
+      attachBtn.disabled = busyOn;
+      document.getElementById('pvBusy').setAttribute('aria-pressed', String(busyOn));
+      renderSend();
+    }
+
+    function setMode(next) {
+      mode = next === 'practice' ? 'practice' : 'teach';
+      renderMode();
+      closeDrawer();
+    }
+
+    function setSetup(next) {
+      setup = next;
+      renderSetup();
+    }
+
+    function openDrawer() {
+      if (window.innerWidth > 1023) return;
+      app.classList.add('drawer-open');
+      openMobile.setAttribute('aria-expanded', 'true');
+      sidebar.setAttribute('aria-hidden', 'false');
+      scrim.tabIndex = 0;
+    }
+    function closeDrawer() {
+      app.classList.remove('drawer-open');
+      openMobile.setAttribute('aria-expanded', 'false');
+      scrim.tabIndex = -1;
+      if (window.innerWidth <= 1023) sidebar.setAttribute('aria-hidden', 'true');
+    }
+    function toggleDesktopSidebar() {
+      if (window.innerWidth <= 1023) {
+        app.classList.contains('drawer-open') ? closeDrawer() : openDrawer();
+        return;
+      }
+      const collapsed = app.classList.toggle('sidebar-collapsed');
+      openDesktop.setAttribute('aria-label', collapsed ? 'Open sidebar' : 'Close sidebar');
+    }
+
+    openMobile.addEventListener('click', openDrawer);
+    openDesktop.addEventListener('click', () => {
+      app.classList.remove('sidebar-collapsed');
+    });
+    closeSidebar.addEventListener('click', () => {
+      if (window.innerWidth <= 1023) closeDrawer();
+      else app.classList.add('sidebar-collapsed');
+      document.getElementById('openSidebarDesktop').focus({ preventScroll: true });
+    });
+    scrim.addEventListener('click', closeDrawer);
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (app.classList.contains('drawer-open')) { closeDrawer(); openMobile.focus(); }
+        if (!attachNotice.hidden) { attachNotice.hidden = true; attachBtn.setAttribute('aria-expanded', 'false'); attachBtn.setAttribute('aria-pressed', 'false'); }
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1023) {
+        app.classList.remove('drawer-open');
+        sidebar.removeAttribute('aria-hidden');
+        openMobile.setAttribute('aria-expanded', 'false');
+        scrim.tabIndex = -1;
+      } else if (!app.classList.contains('drawer-open')) {
+        sidebar.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // Session creation doors switch the preview mode.
+    document.querySelector('[data-action="new-teach"]').addEventListener('click', () => setMode('teach'));
+    document.querySelector('[data-action="new-practice"]').addEventListener('click', () => setMode('practice'));
+
+    // Preview strip controls.
+    document.querySelectorAll('[data-pv-mode]').forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.pvMode)));
+    document.querySelectorAll('[data-pv-setup]').forEach(btn => btn.addEventListener('click', () => setSetup(btn.dataset.pvSetup)));
+    document.getElementById('pvError').addEventListener('click', () => { errorOn = !errorOn; renderError(); });
+    document.getElementById('pvBusy').addEventListener('click', () => { busyOn = !busyOn; renderBusy(); });
+
+    // Practice pick chip: shows the selected-count state in the preview.
+    pickNodesBtn.addEventListener('click', () => { picks = picks === 0 ? 2 : 0; renderPicks(); });
+    clearPicks.addEventListener('click', () => { picks = 0; renderPicks(); });
+
+    // Search + kind filter over sample session history.
+    let kind = 'all';
+    function applyListFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll('.session-row').forEach(row => {
+        const matchesKind = kind === 'all' || row.dataset.kind === kind;
+        const matchesQuery = !q || row.dataset.title.toLowerCase().includes(q);
+        const show = matchesKind && matchesQuery;
+        row.hidden = !show;
+        if (show) visible++;
+      });
+      document.querySelectorAll('.folder-group').forEach(group => {
+        const rows = [...group.querySelectorAll('.session-row')];
+        const anyShown = rows.some(row => !row.hidden);
+        group.hidden = !anyShown;
+      });
+      emptyList.hidden = visible !== 0;
+    }
+    kindFilter.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        kind = btn.dataset.kind;
+        kindFilter.querySelectorAll('button').forEach(other => other.setAttribute('aria-selected', String(other === btn)));
+        applyListFilter();
+      });
+    });
+    searchInput.addEventListener('input', applyListFilter);
+    document.querySelector('.folder-row').addEventListener('click', () => {
+      const row = document.querySelector('.folder-row');
+      const kids = document.querySelector('.folder-children');
+      const open = row.getAttribute('aria-expanded') === 'true';
+      row.setAttribute('aria-expanded', String(!open));
+      kids.hidden = open;
+    });
+
+    // Composer states: autosize, send enable, browser-only attachment notice.
+    function autosize() {
+      promptInput.style.height = 'auto';
+      promptInput.style.height = Math.min(promptInput.scrollHeight, 184) + 'px';
+    }
+    function renderSend() {
+      const canSend = !busyOn && promptInput.value.trim().length > 0;
+      sendBtn.disabled = !canSend;
+      sendBtn.title = busyOn ? 'Opening the session…' : canSend ? 'Send' : 'Type a message to send';
+    }
+    promptInput.addEventListener('input', () => { autosize(); renderSend(); });
+    promptInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        if (!sendBtn.disabled) composer.requestSubmit();
+      }
+    });
+    composer.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (busyOn || !promptInput.value.trim()) return;
+      if (!document.body.classList.contains('clean')) {
+        let note = document.getElementById('composerNote');
+        if (!note) {
+          note = document.createElement('p');
+          note.id = 'composerNote';
+          note.className = 'start-error';
+          note.setAttribute('role', 'status');
+          actionsRow.before(note);
+        }
+        note.textContent = 'Preview only — in the app, the first message creates the session and opens it.';
+        note.hidden = false;
+      }
+    });
+    attachBtn.addEventListener('click', () => {
+      const next = attachNotice.hidden;
+      attachNotice.hidden = !next;
+      attachBtn.setAttribute('aria-expanded', String(next));
+      attachBtn.setAttribute('aria-pressed', String(next));
+    });
+    attachBtn.setAttribute('aria-pressed', 'false');
+    document.addEventListener('pointerdown', (event) => {
+      if (attachNotice.hidden) return;
+      if (attachNotice.contains(event.target) || attachBtn.contains(event.target)) return;
+      attachNotice.hidden = true;
+      attachBtn.setAttribute('aria-expanded', 'false');
+      attachBtn.setAttribute('aria-pressed', 'false');
+    });
+
+    // Existing-dialog affordances: preview explains rather than faking dialogs.
+    function noteFrom(button, text) {
+      button.addEventListener('click', () => {
+        if (document.body.classList.contains('clean')) return;
+        let note = document.getElementById('composerNote');
+        if (!note) {
+          note = document.createElement('p');
+          note.id = 'composerNote';
+          note.className = 'start-error';
+          note.setAttribute('role', 'status');
+          actionsRow.before(note);
+        }
+        note.textContent = text;
+        note.hidden = false;
+      });
+    }
+    noteFrom(document.getElementById('modelBtn'), 'Model selector: opens the existing model menu (sample: deepseek-v4.1-flash).');
+    noteFrom(document.getElementById('thinkingBtn'), 'Thinking selector: opens the existing level menu (sample: medium).');
+    noteFrom(document.getElementById('settingsEntry'), 'Settings dialog is reviewed separately in the Settings and Models / Providers screen.');
+    noteFrom(document.getElementById('addFolder'), 'Add folder: creates an inline folder row in the session tree.');
+    document.getElementById('dictateBtn').addEventListener('click', () => {
+      if (document.body.classList.contains('clean')) return;
+      noteFrom(document.getElementById('dictateBtn'), 'Dictation: existing Deepgram / OpenAI / Groq / local engine flow.');
+    });
+
+    // Initial state (supports ?clean=1&mode=practice&setup=models&picks=2 for stills).
+    document.body.classList.toggle('clean', qs.get('clean') === '1');
+    if (qs.get('clean') === '1') document.querySelector('.previewbar').setAttribute('aria-hidden', 'true');
+    if (window.innerWidth <= 1023) sidebar.setAttribute('aria-hidden', 'true');
+    renderMode();
+    renderSetup();
+    renderError();
+    renderBusy();
+    renderPicks();
+    renderSend();
+    autosize();
+    if (qs.get('drawer') === '1' && window.innerWidth <= 1023) openDrawer();
+  })();
+</script>
+</body>
+</html>

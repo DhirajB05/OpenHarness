@@ -5,7 +5,7 @@
 | Item | State | Notes |
 |---|---|---|
 | Active phase | **Phase 4 — foundation integration and baseline verification: checkpoint delivered 2026-12-21, awaiting user acceptance** | Authorized 2026-12-20 with corrections (D-030); Phase 5/screen implementation remains locked; see `docs/implementation/PHASE-4-EVIDENCE.md` |
-| UI approval status | **Complete UI/UX not finalized** | Landing-page visual direction approved; main chat interface initial visual direction only; individual application page wireframes pending approval; complete application UI/UX not finalized; generic wireframe collages rejected (D-030) |
+| UI approval status | **New Chat / Home approved; complete UI/UX not finalized** | New Chat / Home approved screen-only 2026-12-21 (D-032); Active Conversation preview delivered for review; landing-page visual direction approved; all remaining individual application screens pending approval; Phase 5 locked |
 | Product name | Decided | OpenHarness |
 | Foundation | Decided | Existing LearnHarness project; reuse and adapt |
 | Delivery | Decided | Web-first |
@@ -38,4 +38,4 @@
 
 ## Next action
 
-Review `docs/implementation/PHASE-4-EVIDENCE.md`, `docs/implementation/LEARNHARNESS-IMPORT-PROVENANCE.md` and `docs/implementation/SEEDED-DEMO-PROFILE.md`, then give explicit Phase 4 checkpoint acceptance or request revisions. **Do not start Phase 5 or modify UI before acceptance and individually approved application wireframes.**
+Review the Active Conversation preview (`design/preview/active-conversation.html`, `design/review/oh-active-*.png`, `docs/design/screens/ACTIVE-CONVERSATION.md`) and give explicit screen approval or requested revisions. Do not advance to Teaching / Explanation or Phase 5 until Active Conversation is approved and the Phase 4 checkpoint is separately accepted. Phase 5 remains locked.
