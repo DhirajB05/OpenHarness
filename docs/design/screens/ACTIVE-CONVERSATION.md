@@ -10,35 +10,35 @@
 
 ## Preview artefacts
 
-| Artefact | Path |
+| State to review | Interactive preview |
 |---|---|
 | Interactive preview | `design/preview/active-conversation.html` |
-| Default complete state, scrolled to latest turn (1440) | `design/review/oh-active-1440.png` |
-| Complete state, top of transcript (1440) | `design/review/oh-active-1440-top.png` |
-| Working / thinking, Stop button (1440) | `design/review/oh-active-1440-working.png` |
-| Streaming with caret, Stop button (1440) | `design/review/oh-active-1440-streaming.png` |
-| Stopped partial answer, composer focused (1440) | `design/review/oh-active-1440-stopped.png` |
-| Error row with Retry (1440) | `design/review/oh-active-1440-error.png` |
-| Error + sync failure banner (1440) | `design/review/oh-active-1440-sync.png` |
-| Practice pause, Next problem (1440) | `design/review/oh-active-1440-practice.png` |
-| Side conversation panel open (1440) | `design/review/oh-active-1440-panel.png` |
-| Abort confirmation dialog (1440) | `design/review/oh-active-1440-abort.png` |
-| Session stats popover (1440) | `design/review/oh-active-1440-stats.png` |
-| Extraction coverage popover (1440) | `design/review/oh-active-1440-coverage.png` |
-| Session Find with match highlights (1440) | `design/review/oh-active-1440-find.png` |
-| Queued steer + typed composer Send (1440) | `design/review/oh-active-1440-steer.png` |
-| Browser-only attachment notice (1440) | `design/review/oh-active-1440-attach.png` |
-| Desktop ≥1280 default (1024) | `design/review/oh-active-1024.png` |
-| Side panel as overlay below 1280 (1024) | `design/review/oh-active-1024-panel.png` |
-| Tablet default (768) | `design/review/oh-active-768.png` |
-| Tablet session drawer (768) | `design/review/oh-active-768-drawer.png` |
-| Mobile default (390) | `design/review/oh-active-390.png` |
-| Mobile session drawer (390) | `design/review/oh-active-390-drawer.png` |
-| Mobile side panel overlay (390) | `design/review/oh-active-390-panel.png` |
-| Mobile streaming (390) | `design/review/oh-active-390-streaming.png` |
-| Mobile error row (390) | `design/review/oh-active-390-error.png` |
+| Default complete state, scrolled to latest turn (1440) | `design/preview/active-conversation.html` |
+| Complete state, top of transcript (1440) | `design/preview/active-conversation.html?top=1` |
+| Working / thinking, Stop button (1440) | `design/preview/active-conversation.html?state=working` |
+| Streaming with caret, Stop button (1440) | `design/preview/active-conversation.html?state=streaming` |
+| Stopped partial answer, composer focused (1440) | `design/preview/active-conversation.html?state=stopped` |
+| Error row with Retry (1440) | `design/preview/active-conversation.html?state=error` |
+| Error + sync failure banner (1440) | `design/preview/active-conversation.html?state=error&sync=1` |
+| Practice pause, Next problem (1440) | `design/preview/active-conversation.html?state=practice` |
+| Side conversation panel open (1440) | `design/preview/active-conversation.html?panel=side` |
+| Abort confirmation dialog (1440) | `design/preview/active-conversation.html?dialog=abort` (renders over streaming) |
+| Session stats popover (1440) | `design/preview/active-conversation.html?stats=1` |
+| Extraction coverage popover (1440) | `design/preview/active-conversation.html?coverage=1` |
+| Session Find with match highlights (1440) | `design/preview/active-conversation.html?find=1&q=cache` |
+| Queued steer + typed composer Send (1440) | `design/preview/active-conversation.html?state=streaming&steer=1` |
+| Browser-only attachment notice (1440) | `design/preview/active-conversation.html?attach=1` |
+| Desktop ≥1280 default (1024×768) | `design/preview/active-conversation.html` at 1024×768 |
+| Side panel as overlay below 1280 (1024×768) | `design/preview/active-conversation.html?panel=side` at 1024×768 |
+| Tablet default (768×1024) | `design/preview/active-conversation.html` at 768×1024 |
+| Tablet session drawer (768×1024) | `design/preview/active-conversation.html?drawer=1` at 768×1024 |
+| Mobile default (390×844) | `design/preview/active-conversation.html` at 390×844 |
+| Mobile session drawer (390×844) | `design/preview/active-conversation.html?drawer=1` at 390×844 |
+| Mobile side panel overlay (390×844) | `design/preview/active-conversation.html?panel=side` at 390×844 |
+| Mobile streaming (390×844) | `design/preview/active-conversation.html?state=streaming` at 390×844 |
+| Mobile error row (390×844) | `design/preview/active-conversation.html?state=error` at 390×844 |
 
-The dark control strip is preview-only and hidden by `?clean=1` for stills. Query parameters: `state=complete|working|streaming|stopped|error|practice`, `panel=side`, `dialog=abort`, `stats=1`, `coverage=1`, `find=1&q=…`, `steer=1`, `attach=1`, `sync=1`, `drawer=1`, `top=1`. The session title, history, cache explanation, model name (`deepseek-v4.1-flash`), thinking level (`medium`), cost/token figures and coverage figures are sample design placeholders, matching the existing placeholder-session convention; they are not product claims or real usage data.
+Generated PNG review screenshots are excluded from Git via `/design/review/` and can be regenerated locally by rendering these preview states. The dark control strip is preview-only and hidden by `?clean=1` for stills. Query parameters: `state=complete|working|streaming|stopped|error|practice`, `panel=side`, `dialog=abort`, `stats=1`, `coverage=1`, `find=1&q=…`, `steer=1`, `attach=1`, `sync=1`, `drawer=1`, `top=1`. The session title, history, cache explanation, model name (`deepseek-v4.1-flash`), thinking level (`medium`), cost/token figures and coverage figures are sample design placeholders, matching the existing placeholder-session convention; they are not product claims or real usage data.
 
 ## Source basis and route boundary
 
@@ -128,7 +128,7 @@ The dark control strip is preview-only and hidden by `?clean=1` for stills. Quer
 
 ## Verification performed (prototype only)
 
-- Rendered **24 stills** with Chrome via `puppeteer-core` at 1440×900, 1024×768, 768×1024 and 390×844: zero console or page errors, zero document horizontal overflow (tables and code scroll inside their own wrappers at 390), all three font families loaded (`Manrope`, `Instrument Serif` roman + italic, `IBM Plex Mono`), transcript scrolled to latest in every state.
+- Rendered **24 locally generated stills** (excluded from Git) with Chrome via `puppeteer-core` at 1440×900, 1024×768, 768×1024 and 390×844: zero console or page errors, zero document horizontal overflow (tables and code scroll inside their own wrappers at 390), all three font families loaded (`Manrope`, `Instrument Serif` roman + italic, `IBM Plex Mono`), transcript scrolled to latest in every state.
 - Interaction probe: **72/72 passed** — accessible names on every visible control, initial state and scroll position, rename (click, Enter, F2, Escape), coverage/stats popover open/Escape/outside-click, state switching, working meta and work label, busy+empty Stop vs busy+typed Send, stop settling, streaming caret, Escape abort dialog copy/focus trap/cancel/confirm, error row copy and Retry, practice tag/chips/placeholder/Next problem and typed revert, Find open/count/highlights/stepping/wrapping/close, side action rail, docked panel geometry, side input/send note, close/Escape focus return, composer newline vs send, attachment notice + Escape, copy feedback, reasoning disclosure, preview strip sync, steer and sync query states, sidebar search/filter/folder, desktop collapse/reopen, mobile drawer via button/scrim/Escape, mobile overlay panel, unique ids, Tab focus with visible outline, no page errors.
 - Automated text-contrast scan across **15 states** at 1440 (default, working, streaming, stopped, error, sync, practice, panel, abort, stats, coverage, find, steer, attach, top): **0** low-contrast findings using WCAG AA thresholds for size/weight. The decorative `·` stats separator was lightened to pass; gradient shimmer text is excluded because its fill is transparent by design.
 - Reduced-motion CSS stops the spinner, caret and shimmer; focus-visible outlines are 2px solid white where the base sheet defines them.

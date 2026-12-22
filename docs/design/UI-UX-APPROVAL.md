@@ -18,16 +18,18 @@ The initial 2026-12-20 chat acceptance of the A–F package (D-025) is **superse
 
 ## Deliverable tracker
 
+Generated PNG review screenshots are excluded from Git via `/design/review/` and can be regenerated locally from the HTML specimens; the committed review artefacts are the HTML, SVG and documentation files below.
+
 | Deliverable | Artefact | Status |
 |---|---|---|
-| A. Brand identity | `design/brand.html`, `assets/brand/`, `design/review/brand-*.png` | Draft artefact; not blanket UI approval |
-| B. Design foundations | `design/foundations.html`, `DESIGN-SYSTEM.md`, `design/review/foundations-*.png` | Draft artefact; tokens not finalized for app implementation |
-| C. Landing page | `design/landing.html`, `design/review/landing-*.png` | **Landing-page visual direction approved**; implementation still Phase 5 |
-| D. Main application | `design/app.html`, `design/review/app-*.png` | **Initial visual direction only**; individual application page wireframes pending approval |
-| New Chat / Home screen review | `design/preview/new-chat.html`, `design/preview/app-empty-illustration.svg`, `design/review/oh-newchat-*.png`, `docs/design/screens/NEW-CHAT.md` | **Approved by the user on 2026-12-21 (screen only)** — Revision 3 with 1.4x open-book companion, source product wording, dark composer and 288px sidebar; no application source changed. Approval does not cover other screens or Phase 5. |
-| Active Conversation screen review | `design/preview/active-conversation.html`, `design/review/oh-active-*.png`, `docs/design/screens/ACTIVE-CONVERSATION.md` | **Delivered for user review 2026-12-21 — pending approval**; isolated preview built on the approved New Chat shell; no application source changed |
-| E. Components & interaction states | `design/components.html`, `design/review/comp-*.png` | Draft artefact; not final application approval |
-| F. Motion direction | `design/motion.html`, `design/review/motion-*.png` | Draft artefact; not final application approval |
+| A. Brand identity | `design/brand.html`, `assets/brand/` | Draft artefact; not blanket UI approval |
+| B. Design foundations | `design/foundations.html`, `DESIGN-SYSTEM.md` | Draft artefact; tokens not finalized for app implementation |
+| C. Landing page | `design/landing.html` | **Landing-page visual direction approved**; implementation still Phase 5 |
+| D. Main application | `design/app.html` | **Initial visual direction only**; individual application page wireframes pending approval |
+| New Chat / Home screen review | `design/preview/new-chat.html`, `design/preview/app-empty-illustration.svg`, `docs/design/screens/NEW-CHAT.md` | **Approved by the user on 2026-12-21 (screen only)** — Revision 3 with 1.4x open-book companion, source product wording, dark composer and 288px sidebar; no application source changed. Approval does not cover other screens or Phase 5. |
+| Active Conversation screen review | `design/preview/active-conversation.html`, `docs/design/screens/ACTIVE-CONVERSATION.md` | **Delivered for user review 2026-12-21 — pending approval**; isolated preview built on the approved New Chat shell; no application source changed |
+| E. Components & interaction states | `design/components.html` | Draft artefact; not final application approval |
+| F. Motion direction | `design/motion.html` | Draft artefact; not final application approval |
 
 **Rejected work:** previously generated generic wireframe collages are rejected and must not be used or cited as approved designs.
 

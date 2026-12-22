@@ -15,7 +15,7 @@ This pack contains OpenCode project instructions, agents, commands, project-spec
 
 ## Design review artefacts
 
-Phase 1 deliverables are reviewable HTML specimens under `design/`, with review stills in `design/review/` and production-intent brand assets in `assets/brand/`. The full package is presented for review: `design/brand.html` (Deliverable A — brand identity), `design/foundations.html` (B — design foundations), `design/landing.html` (C — landing page), `design/app.html` (D — main application prototype), `design/components.html` (E — components & interaction states) and `design/motion.html` (F — motion direction). Deliverable D includes a slim review bar for switching states; add `?chrome=0` to hide it. Deliverables E and F carry live specimens: replay each motion pattern, toggle reduced motion, switch theme.
+Phase 1 deliverables are reviewable HTML specimens under `design/`, with production-intent brand assets in `assets/brand/`. Generated PNG review screenshots are excluded from Git via `/design/review/` and can be regenerated locally from the HTML specimens. The full package is presented for review: `design/brand.html` (Deliverable A — brand identity), `design/foundations.html` (B — design foundations), `design/landing.html` (C — landing page), `design/app.html` (D — main application prototype), `design/components.html` (E — components & interaction states) and `design/motion.html` (F — motion direction). Deliverable D includes a slim review bar for switching states; add `?chrome=0` to hide it. Deliverables E and F carry live specimens: replay each motion pattern, toggle reduced motion, switch theme.
 
 ## Important files
 

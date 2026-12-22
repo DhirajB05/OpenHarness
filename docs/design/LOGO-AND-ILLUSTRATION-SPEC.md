@@ -16,7 +16,7 @@ This document translates the accepted visual reference into an asset brief. It d
 | Landing illustration | `assets/brand/landing-illustration.svg` | 720 × 720 clean vector pass: open book, three planes (math, graph/text, brain), dotted orbit, two registration ticks |
 | App companion illustration | `assets/brand/app-empty-illustration.svg` | 320 × 240 quiet pass for the new-chat empty state only |
 
-Review stills: `design/review/brand-1440.png`, `brand-1024.png`, `brand-768.png`, `brand-390.png`.
+Review the brand specimen in `design/brand.html`. Generated PNG review screenshots are excluded from Git via `/design/review/` and can be regenerated locally.
 
 ## 1. Logo system
 

@@ -4,11 +4,13 @@
 
 **Phase 1 Deliverable A specimen:** `design/brand.html` — logo construction, lockup/favicon/app icon, Manrope vs Space Grotesk headline and wordmark specimens, draft type scale, illustration vector pass and brand usage rules. Approved by substance; this document is the token source.
 
-**Phase 1 Deliverable C specimen:** `design/landing.html` — full responsive landing page (header, hero, product explanation, workflow, capabilities, workspace preview, open-source section, closing CTA, footer) built from the tokens above. Placeholder copy must be replaced with Phase 2-evidenced claims during implementation. Review stills in `design/review/landing-*.png`.
+**Phase 1 Deliverable C specimen:** `design/landing.html` — full responsive landing page (header, hero, product explanation, workflow, capabilities, workspace preview, open-source section, closing CTA, footer) built from the tokens above. Placeholder copy must be replaced with Phase 2-evidenced claims during implementation.
 
-**Phase 1 Deliverable B specimen:** `design/foundations.html` — neutral ramp and semantic aliases, contrast audit computed from the hex values, ten-role type scale, spacing and grid, containers, breakpoints, shape/elevation, icons, control metrics, accessibility rules and a copy-ready CSS token reference. Review stills in `design/review/foundations-*.png`.
+**Phase 1 Deliverable B specimen:** `design/foundations.html` — neutral ramp and semantic aliases, contrast audit computed from the hex values, ten-role type scale, spacing and grid, containers, breakpoints, shape/elevation, icons, control metrics, accessibility rules and a copy-ready CSS token reference.
 
-**Phase 1 Deliverable D specimen:** `design/app.html` — interactive main-application prototype built from the tokens: 272px sidebar (68px rail, mobile drawer), topbar, new-chat view with the app illustration and four suggestion chips, active conversation in a 760px reading column, composer with busy/Stop states, working card, streaming and stopped answers, error card with retry, optional context panel, and a provisional Settings dialog (General theme switch plus Models & providers placeholders). Sample content and provider rows were placeholders pending the Phase 2 audit; real capabilities/states and seeded data replace them in Phase 5. Review stills in `design/review/app-*.png`.
+**Phase 1 Deliverable D specimen:** `design/app.html` — interactive main-application prototype built from the tokens: 272px sidebar (68px rail, mobile drawer), topbar, new-chat view with the app illustration and four suggestion chips, active conversation in a 760px reading column, composer with busy/Stop states, working card, streaming and stopped answers, error card with retry, optional context panel, and a provisional Settings dialog (General theme switch plus Models & providers placeholders). Sample content and provider rows were placeholders pending the Phase 2 audit; real capabilities/states and seeded data replace them in Phase 5.
+
+Review these HTML specimens directly in a browser. Generated PNG review screenshots are excluded from Git via `/design/review/` and can be regenerated locally.
 
 ## 1. Brand principles
 

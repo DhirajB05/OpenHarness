@@ -14,23 +14,20 @@
 
 ## Preview artefacts
 
-| Artefact | Path |
+| Review surface | Path / how to open |
 |---|---|
 | Interactive preview | `design/preview/new-chat.html` |
 | Preview-only companion illustration | `design/preview/app-empty-illustration.svg` |
-| Default Teaching state (idle, 1440) | `design/review/oh-newchat-1440.png` |
-| Teaching state, prompt typed (ready / white send, 1440) | `design/review/oh-newchat-1440-ready.png` |
-| Default Teaching state, 1024 | `design/review/oh-newchat-1024.png` |
-| Tablet, 768 | `design/review/oh-newchat-768.png` |
-| Mobile, 390 | `design/review/oh-newchat-390.png` |
-| Practice draft, 1440 | `design/review/oh-newchat-1440-practice.png` |
-| Practice with two picked nodes, 1440 | `design/review/oh-newchat-1440-practice-picks.png` |
-| Unconfigured: "Set up your models", 1440 | `design/review/oh-newchat-1440-models.png` |
-| Zero keys: "Add a provider key", 1440 | `design/review/oh-newchat-1440-keys.png` |
-| Opening failure, 1440 | `design/review/oh-newchat-1440-error.png` |
-| Practice with picked nodes, 390 | `design/review/oh-newchat-390-practice.png` |
-| Session drawer open, 768 | `design/review/oh-newchat-768-drawer.png` |
-| Session drawer open, 390 | `design/review/oh-newchat-390-drawer.png` |
+| Default Teaching state (idle) | `design/preview/new-chat.html` |
+| Teaching state, prompt typed (ready / white send) | `design/preview/new-chat.html` — type in the composer |
+| Practice draft | `design/preview/new-chat.html?mode=practice` |
+| Practice with picked nodes | `design/preview/new-chat.html?mode=practice&picks=N` (two picked nodes: `picks=2`) |
+| Unconfigured: "Set up your models" | `design/preview/new-chat.html?setup=models` |
+| Zero keys: "Add a provider key" | `design/preview/new-chat.html?setup=keys` |
+| Opening failure | `design/preview/new-chat.html?error=1` |
+| Session drawer open | `design/preview/new-chat.html?drawer=1` |
+
+Review the interactive preview at the standard widths: 1440×900, 1024×768, 768×1024 and 390×844. Generated PNG review screenshots are excluded from Git via `/design/review/` and can be regenerated locally from these states.
 
 The preview's dark control strip is for review only and is hidden by `?clean=1` for stills. Other preview query parameters: `mode=practice`, `setup=models|keys`, `picks=N`, `error=1`, `busy=1`, `drawer=1`. The sample history, model name, thinking level and session titles are design placeholders, matching the existing placeholder-session convention.
 
@@ -128,7 +125,7 @@ Error copy (`Couldn't open the session. Your message is still here. Try sending 
 
 ## Verification performed (prototype only)
 
-- Rendered **13 stills** with Chrome via `puppeteer-core` at 1440×900, 1024×768, 768×1024 and 390×844: no horizontal document overflow, no console/page errors, all three font families (`Manrope`, italic `Instrument Serif`, `IBM Plex Mono`) loaded.
+- Rendered **13 locally generated stills** (excluded from Git) with Chrome via `puppeteer-core` at 1440×900, 1024×768, 768×1024 and 390×844: no horizontal document overflow, no console/page errors, all three font families (`Manrope`, italic `Instrument Serif`, `IBM Plex Mono`) loaded.
 - Interaction probe: **35/35 passed** (control accessible names, mode switching with source copy, picker select/clear, send enable/disable, enabled send computed white/dark colours, Enter submit, starting lock, browser attachment notice + Escape, setup CTA labels, error copy, search filter/empty state, kind filter, folder collapse, desktop sidebar collapse/reopen, mobile drawer + scrim + Escape, Tab focus and visible focus outline, no page errors).
 - Automated text-contrast scan across default, practice-picks, zero-key and error states at 1440: no visible text below WCAG AA thresholds for its size/weight.
 - **Not checked:** the live LearnHarness app, real screen-reader passes, 200% zoom, non-Chrome browsers, actual clipboard/desktop file dialogs, model/thinking menus and network/API behaviour. Preview is design-only and makes no persistence claim.

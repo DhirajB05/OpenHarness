@@ -38,4 +38,4 @@
 
 ## Next action
 
-Review the Active Conversation preview (`design/preview/active-conversation.html`, `design/review/oh-active-*.png`, `docs/design/screens/ACTIVE-CONVERSATION.md`) and give explicit screen approval or requested revisions. Do not advance to Teaching / Explanation or Phase 5 until Active Conversation is approved and the Phase 4 checkpoint is separately accepted. Phase 5 remains locked.
+Review the Active Conversation preview (`design/preview/active-conversation.html`) and `docs/design/screens/ACTIVE-CONVERSATION.md`, and give explicit screen approval or requested revisions. Do not advance to Teaching / Explanation or Phase 5 until Active Conversation is approved and the Phase 4 checkpoint is separately accepted. Phase 5 remains locked.

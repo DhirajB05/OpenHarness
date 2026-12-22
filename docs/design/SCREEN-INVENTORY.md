@@ -23,7 +23,7 @@ Do not automatically create separate Product, Features, Open Source and Docs rou
 
 | Screen / state | Route (provisional) | Source evidence | Design status |
 |---|---|---|---|
-| App shell / new chat | `/app` | New-chat visual direction reference (not a finalized screen); source UI to inspect read-only | Designed in `design/app.html` (draft): 272px sidebar, 68px collapsed rail, mobile drawer, topbar, illustration, four suggestion chips, composer; see `app-new-*.png` |
+| App shell / new chat | `/app` | New-chat visual direction reference (not a finalized screen); source UI to inspect read-only | Designed in `design/app.html` (draft): 272px sidebar, 68px collapsed rail, mobile drawer, topbar, illustration, four suggestion chips, composer; open in a browser to review |
 | Active conversation | `/app/chat/:id` | LearnHarness route/component to identify | Designed in `design/app.html` (draft): 760px reading column, right-aligned user message, assistant header with mark, headings/lists/code block; sample content is placeholder |
 | User / assistant message variants | Inside active conversation | LearnHarness message renderer to identify | User bubble, assistant prose with inline code and fenced code block with copy; message actions Copy / Regenerate; stopped partial variant |
 | Streaming / working / tool status | Inside active conversation | Use actual LearnHarness labels and events | Working card with spinner, elapsed timer and three high-level steps (no hidden reasoning), then plain-text streaming with Stop; stopped state keeps the partial answer |
@@ -33,7 +33,7 @@ Do not automatically create separate Product, Features, Open Source and Docs rou
 | Settings | Route or dialog | Existing settings to inspect | Provisional native dialog: General (dark/light theme, fixed prototype notes) and Models & providers; nothing is persisted |
 | Model/provider selector | Settings or composer | Existing provider controls to inspect; no assumed subscription support | "Model · Auto" pill opens the provisional Models tab; Auto selected, Local endpoint and Connected provider shown as unavailable placeholders — no network, keys or login |
 | Learning/practice/research/knowledge workflows | Routes, panes or inline steps | Only if evidenced in LearnHarness | Pending Phase 2 feature mapping |
-| Empty/loading/error/unavailable states | Across relevant screens | Derived from actual workflows | Drafted in `design/app.html`: empty composer, no search results, working/streaming, stopped, error card with Try again, unavailable attachment/provider rows, nothing-persisted note; review stills `app-*.png` |
+| Empty/loading/error/unavailable states | Across relevant screens | Derived from actual workflows | Drafted in `design/app.html`: empty composer, no search results, working/streaming, stopped, error card with Try again, unavailable attachment/provider rows, nothing-persisted note; review in the browser |
 
 **Deliverable D decisions (draft):** dark theme is the default; a light token set is reviewable from Settings → General in the prototype only (not persisted). The context panel is an optional proposal, closed by default. All session titles, answers, model rows and provider labels are sample placeholders pending the Phase 2 LearnHarness audit — none is a capability claim. Review at `design/app.html`; `?chrome=0` hides the prototype review bar.
 
@@ -50,8 +50,10 @@ Design each in-scope page for:
 
 | Sheet | Purpose | Design status |
 |---|---|---|
-| Components (`design/components.html`) | Buttons, inputs/composer, selection and navigation, surfaces/overlays, feedback/status, conversation content, a 15-row state matrix, the seven core flows and responsive/accessibility rules | Draft presented for review; live specimens include theme toggle, tabs with roving tabindex, search clear/Escape, composer autogrow and Shift+Enter, native confirmation dialog, drawer with scrim/inert/focus return, tooltip, capped toasts, copy restore; stills `design/review/comp-*.png` |
-| Motion (`design/motion.html`) | Six motion principles, nine duration and three easing tokens, eight replayable patterns, the send→complete sequence, reduced-motion contract and copy-ready CSS custom properties | Draft presented for review; every pattern is replayable and has a reduced-motion equivalent; stills `design/review/motion-*.png` |
+| Components (`design/components.html`) | Buttons, inputs/composer, selection and navigation, surfaces/overlays, feedback/status, conversation content, a 15-row state matrix, the seven core flows and responsive/accessibility rules | Draft presented for review; live specimens include theme toggle, tabs with roving tabindex, search clear/Escape, composer autogrow and Shift+Enter, native confirmation dialog, drawer with scrim/inert/focus return, tooltip, capped toasts, copy restore; review in the browser |
+| Motion (`design/motion.html`) | Six motion principles, nine duration and three easing tokens, eight replayable patterns, the send→complete sequence, reduced-motion contract and copy-ready CSS custom properties | Draft presented for review; every pattern is replayable and has a reduced-motion equivalent; review in the browser |
+
+Generated PNG review screenshots for these sheets are excluded from Git via `/design/review/` and can be regenerated locally from `design/components.html` and `design/motion.html`.
 
 Neither sheet adds a route or a feature. They specify behaviour for the screens in sections A and B and stay subordinate to the Phase 2 LearnHarness audit: any state belonging to an unverified capability is marked proposal or placeholder.
 
